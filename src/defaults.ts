@@ -38,7 +38,6 @@ export function emptyState(): AppState {
     recipes: [],
     plan: emptyWeek(),
     foodCache: {},
-
     household: defaultHousehold(),
     grocery: { lineStatusByKey: {} },
   }

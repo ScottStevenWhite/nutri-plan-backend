@@ -154,6 +154,53 @@ const typeDefs = /* GraphQL */ `
     notes: String
   }
 
+   type EquipmentCare {
+    dishwasherSafe: String!
+    cleaningNeeds: [String!]!
+    cleaningNotes: String
+  }
+
+  type EquipmentDefaults {
+    unitSystem: String!
+    tempUnit: String!
+    kitchenLocation: String
+    care: EquipmentCare
+  }
+
+  type KitchenEquipmentItem {
+    id: ID!
+    parentId: ID
+
+    name: String!
+    officialName: String
+    manufacturer: String
+    model: String
+    serialNumber: String
+    kitchenLocation: String
+
+    category: String!
+    subtype: String
+    categoryPath: [String!]!
+
+    care: EquipmentCare
+
+    quantity: Int
+    quantityNote: String
+
+    capabilities: [String!]!
+
+    specs: JSONObject
+    safety: JSONObject
+    notes: String
+  }
+
+  type KitchenEquipmentCatalog {
+    schemaVersion: String!
+    generatedAtLocalDate: String!
+    defaults: EquipmentDefaults!
+    items: [KitchenEquipmentItem!]!
+  }
+
   type PersonProfile {
     id: ID!
     name: String!
@@ -331,11 +378,17 @@ const typeDefs = /* GraphQL */ `
   }
 
   type Household {
+    equipment: KitchenEquipmentCatalog!
     vendors: [Vendor!]!
     vendorProducts: [VendorProduct!]!
     sourcingRules: [SourcingRule!]!
     pantry: [PantryItem!]!
     shoppingPreferences: ShoppingPreferences!
+  }
+
+  type KitchenEquipmentItem {
+    categoryPath: [String]!
+    capabilities: [String]!
   }
 
   enum GroceryLineStatus {
@@ -520,6 +573,13 @@ const typeDefs = /* GraphQL */ `
   }
 `
 
+type SourcingRuleOptionNormalized = {
+  vendorProductId: string
+  priority?: number
+  gramsPerPackage?: number
+}
+
+
 async function getFdcKey(ctx: Context) {
   return resolveFdcApiKey(ctx.envFdcApiKey, ctx.store)
 }
@@ -603,11 +663,18 @@ export const schema = createSchema({
     },
 
     Household: {
+      equipment: (h: Household) => h.equipment,
       vendors: (h: Household) => h.vendors ?? [],
       vendorProducts: (h: Household) => h.vendorProducts ?? [],
       sourcingRules: (h: Household) => h.sourcingRules ?? [],
       pantry: (h: Household) => h.pantry ?? [],
-      shoppingPreferences: (h: Household) => h.shoppingPreferences ?? normalizeShoppingPreferences(undefined, h.vendors ?? []),
+      shoppingPreferences: (h: Household) =>
+        h.shoppingPreferences ?? normalizeShoppingPreferences(undefined, h.vendors ?? []),
+    },
+
+    KitchenEquipmentItem: {
+      categoryPath: (i: any) => i.categoryPath ?? [],
+      capabilities: (i: any) => i.capabilities ?? [],
     },
 
     VendorProduct: {
@@ -1083,11 +1150,13 @@ export const schema = createSchema({
         if (!Number.isFinite(fdcId)) throw new Error('Invalid fdcId.')
 
         const optionsRaw = Array.isArray(input.options) ? input.options : []
-        const options = optionsRaw.map((o: any) => ({
+
+        const options: SourcingRuleOptionNormalized[] = optionsRaw.map((o: any) => ({
           vendorProductId: String(o.vendorProductId),
           priority: o.priority == null ? undefined : Number(o.priority),
           gramsPerPackage: o.gramsPerPackage == null ? undefined : Number(o.gramsPerPackage),
         }))
+
 
         // Validate product ids exist
         const productIds = new Set((h.vendorProducts ?? []).map(p => p.id))

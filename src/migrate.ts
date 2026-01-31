@@ -11,6 +11,7 @@ import type {
 import { defaultPeople, emptyState, STATE_VERSION } from './defaults'
 import { generateBaselineTargets } from './targets'
 import { normalizeHousehold } from './household'
+import { defaultEquipmentCatalog, upgradeEquipment } from './equipmentSeed'
 
 type AnyObj = Record<string, any>
 
@@ -120,22 +121,22 @@ function normalizePerson(v: any): PersonProfile | undefined {
 
   const pregnancy = isObj(v?.pregnancy)
     ? {
-        enabled: Boolean(v.pregnancy.enabled),
-        trimester:
-          v.pregnancy.trimester === 1 || v.pregnancy.trimester === 2 || v.pregnancy.trimester === 3
-            ? v.pregnancy.trimester
-            : undefined,
-        dueDateISO: asStr(v.pregnancy.dueDateISO),
-        breastfeeding: v.pregnancy.breastfeeding == null ? undefined : Boolean(v.pregnancy.breastfeeding),
-      }
+      enabled: Boolean(v.pregnancy.enabled),
+      trimester:
+        v.pregnancy.trimester === 1 || v.pregnancy.trimester === 2 || v.pregnancy.trimester === 3
+          ? v.pregnancy.trimester
+          : undefined,
+      dueDateISO: asStr(v.pregnancy.dueDateISO),
+      breastfeeding: v.pregnancy.breastfeeding == null ? undefined : Boolean(v.pregnancy.breastfeeding),
+    }
     : undefined
 
   const prePregnancy = isObj(v?.prePregnancy)
     ? {
-        enabled: Boolean(v.prePregnancy.enabled),
-        startDateISO: asStr(v.prePregnancy.startDateISO),
-        notes: asStr(v.prePregnancy.notes),
-      }
+      enabled: Boolean(v.prePregnancy.enabled),
+      startDateISO: asStr(v.prePregnancy.startDateISO),
+      notes: asStr(v.prePregnancy.notes),
+    }
     : undefined
 
   return {
@@ -212,6 +213,26 @@ export function migrateState(raw: any): { state: AppState; changed: boolean } {
     household: normalizeHousehold(raw.household),
     grocery: normalizeGroceryState(raw.grocery),
   }
+
+  // --- Equipment seed/upgrade ---
+  const rawHousehold = isObj(raw.household) ? raw.household : undefined
+  const rawEquipment = isObj(rawHousehold) ? (rawHousehold as any).equipment : undefined
+  const ver = isObj(rawEquipment) ? String((rawEquipment as any).schemaVersion ?? '') : ''
+
+  if (!isObj(rawEquipment)) {
+    // equipment missing -> seed
+    s.household = { ...s.household, equipment: defaultEquipmentCatalog() }
+    changed = true
+  } else if (ver === '1.0') {
+    // old schema -> upgrade
+    s.household = { ...s.household, equipment: upgradeEquipment(rawEquipment as any) }
+    changed = true
+  } else if (ver !== '1.1') {
+    // unknown schema -> fall back to seed
+    s.household = { ...s.household, equipment: defaultEquipmentCatalog() }
+    changed = true
+  }
+
 
   if (!raw.household) changed = true
   if (!raw.grocery) changed = true

@@ -185,12 +185,15 @@ export type ShoppingPreferences = {
 }
 
 export type Household = {
+  equipment: KitchenEquipmentCatalog
+
   vendors: Vendor[]
   vendorProducts: VendorProduct[]
   sourcingRules: SourcingRule[]
   pantry: PantryItem[]
   shoppingPreferences: ShoppingPreferences
 }
+
 
 export type GroceryLineStatus = 'need' | 'have' | 'bought' | 'skip'
 
@@ -211,3 +214,57 @@ export type AppState = {
   household: Household
   grocery: GroceryState
 }
+
+// src/types.ts
+
+export type DishwasherSafe = 'yes' | 'no' | 'unknown' | 'not_applicable'
+
+export type EquipmentCare = {
+  dishwasherSafe: DishwasherSafe
+  cleaningNeeds: string[]
+  cleaningNotes?: string | null
+}
+
+export type EquipmentDefaults = {
+  unitSystem: 'us' | 'metric'
+  tempUnit: 'F' | 'C'
+  kitchenLocation?: string | null
+  care?: EquipmentCare
+}
+
+export type KitchenEquipmentItem = {
+  id: Id
+  parentId?: Id
+
+  // v1.1
+  name: string                  // short display name
+  officialName?: string         // exact / long product name
+  manufacturer?: string | null
+  model?: string | null
+  serialNumber?: string | null
+  kitchenLocation?: string | null
+
+  category: string
+  subtype?: string
+  categoryPath?: string[]
+
+  care?: EquipmentCare
+
+  quantity?: number | null
+  quantityNote?: string
+
+  capabilities: string[]
+
+  // keep these flexible
+  specs?: Record<string, unknown>
+  safety?: Record<string, unknown>
+  notes?: string
+}
+
+export type KitchenEquipmentCatalog = {
+  schemaVersion: string
+  generatedAtLocalDate: string
+  defaults: EquipmentDefaults
+  items: KitchenEquipmentItem[]
+}
+

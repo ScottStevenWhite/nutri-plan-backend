@@ -1,0 +1,3016 @@
+{
+  "schemaVersion": "1.1",
+  "generatedAtLocalDate": "2026-01-31",
+  "defaults": {
+    "unitSystem": "us",
+    "tempUnit": "F"
+  },
+  "items": [
+    {
+      "id": "range_dcs_48_dual_fuel",
+      "name": "48\" dual-fuel range",
+      "category": "appliance_major",
+      "subtype": "range",
+      "quantity": 1,
+      "capabilities": [
+        "cap.boil",
+        "cap.simmer",
+        "cap.saute",
+        "cap.bake",
+        "cap.roast",
+        "cap.broil"
+      ],
+      "specs": {
+        "fuel": "natural_gas",
+        "width_in": 48,
+        "burners_count": 4,
+        "has_griddle": true,
+        "has_grill": true
+      },
+      "notes": "Components modeled below (griddle, grill, ovens). Adjust burner count/features if needed.",
+      "officialName": "48\" dual-fuel range (similar to DCS RGV484GGN; gas w/ grill + griddle; 4 burners)",
+      "manufacturer": "DCS",
+      "model": "Unknown",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Installed",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_exterior",
+          "clean_spills",
+          "degrease_periodically"
+        ]
+      }
+    },
+    {
+      "id": "range_dcs_griddle",
+      "parentId": "range_dcs_48_dual_fuel",
+      "name": "Range griddle",
+      "category": "appliance_component",
+      "subtype": "griddle",
+      "quantity": 1,
+      "capabilities": [
+        "cap.griddle_cook",
+        "cap.sear"
+      ],
+      "officialName": "Range griddle",
+      "manufacturer": "DCS",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Installed",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "scrape_after_use",
+          "degrease_periodically"
+        ]
+      }
+    },
+    {
+      "id": "range_dcs_grill",
+      "parentId": "range_dcs_48_dual_fuel",
+      "name": "Range grill",
+      "category": "appliance_component",
+      "subtype": "grill",
+      "quantity": 1,
+      "capabilities": [
+        "cap.grill",
+        "cap.sear"
+      ],
+      "officialName": "Range grill",
+      "manufacturer": "DCS",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Installed",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "scrape_after_use",
+          "degrease_periodically"
+        ]
+      }
+    },
+    {
+      "id": "oven_dcs_small",
+      "parentId": "range_dcs_48_dual_fuel",
+      "name": "Small oven",
+      "category": "appliance_component",
+      "subtype": "oven",
+      "quantity": 1,
+      "capabilities": [
+        "cap.bake",
+        "cap.roast",
+        "cap.broil"
+      ],
+      "specs": {
+        "convection": false
+      },
+      "officialName": "Small oven (range)",
+      "manufacturer": "DCS",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Installed",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_spills",
+          "deep_clean_periodically"
+        ]
+      }
+    },
+    {
+      "id": "oven_dcs_large_convection",
+      "parentId": "range_dcs_48_dual_fuel",
+      "name": "Large convection oven",
+      "category": "appliance_component",
+      "subtype": "oven",
+      "quantity": 1,
+      "capabilities": [
+        "cap.bake",
+        "cap.roast",
+        "cap.broil",
+        "cap.convection_bake",
+        "cap.convection_roast"
+      ],
+      "specs": {
+        "convection": true
+      },
+      "officialName": "Large convection oven (range)",
+      "manufacturer": "DCS",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Installed",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_spills",
+          "deep_clean_periodically"
+        ]
+      }
+    },
+    {
+      "id": "microwave_lg_1200w",
+      "name": "LG 1200W large microwave",
+      "category": "appliance_countertop",
+      "subtype": "microwave",
+      "quantity": 1,
+      "capabilities": [
+        "cap.microwave_heat",
+        "cap.defrost"
+      ],
+      "specs": {
+        "power_w": 1200
+      },
+      "officialName": "LG 1200W large microwave",
+      "manufacturer": "LG",
+      "model": "Unknown",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_interior",
+          "wipe_exterior",
+          "clean_spills"
+        ]
+      }
+    },
+    {
+      "id": "microwave_plate_cover_12in",
+      "name": "Vented collapsible silicone + glass microwave plate cover",
+      "category": "food_prep_tool",
+      "subtype": "microwave_cover",
+      "quantity": 1,
+      "capabilities": [
+        "cap.cover_splatter"
+      ],
+      "safety": {
+        "dishwasherSafe": true,
+        "microwaveSafe": true
+      },
+      "officialName": "Vented collapsible silicone + glass microwave plate cover (12-inch)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "yes",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "knife_bread_cuisinart",
+      "name": "Bread knife",
+      "category": "cutlery",
+      "subtype": "bread_knife",
+      "quantity": 1,
+      "capabilities": [
+        "cap.slice_bread",
+        "cap.slice"
+      ],
+      "officialName": "Bread knife",
+      "manufacturer": "Cuisinart",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "no",
+        "cleaningNeeds": [
+          "hand_wash",
+          "dry_immediately",
+          "sharpen_periodically"
+        ]
+      }
+    },
+    {
+      "id": "knife_paring",
+      "name": "Paring knife",
+      "category": "cutlery",
+      "subtype": "paring_knife",
+      "quantity": 1,
+      "capabilities": [
+        "cap.peel",
+        "cap.trim",
+        "cap.slice"
+      ],
+      "officialName": "Paring knife",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "no",
+        "cleaningNeeds": [
+          "hand_wash",
+          "dry_immediately",
+          "sharpen_periodically"
+        ]
+      }
+    },
+    {
+      "id": "knife_santoku",
+      "name": "Santoku knife",
+      "category": "cutlery",
+      "subtype": "santoku",
+      "quantity": 1,
+      "capabilities": [
+        "cap.chop",
+        "cap.slice",
+        "cap.mince"
+      ],
+      "officialName": "Santoku knife",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "no",
+        "cleaningNeeds": [
+          "hand_wash",
+          "dry_immediately",
+          "sharpen_periodically"
+        ]
+      }
+    },
+    {
+      "id": "knife_nakiri",
+      "name": "Nakiri knife",
+      "category": "cutlery",
+      "subtype": "nakiri",
+      "quantity": 1,
+      "capabilities": [
+        "cap.chop_veg",
+        "cap.slice"
+      ],
+      "officialName": "Nakiri knife",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "no",
+        "cleaningNeeds": [
+          "hand_wash",
+          "dry_immediately",
+          "sharpen_periodically"
+        ]
+      }
+    },
+    {
+      "id": "blender_ninja_72oz",
+      "name": "Ninja blender",
+      "category": "appliance_countertop",
+      "subtype": "blender",
+      "quantity": 1,
+      "capabilities": [
+        "cap.blend",
+        "cap.puree",
+        "cap.crush_ice"
+      ],
+      "specs": {
+        "capacity_oz": 72
+      },
+      "officialName": "Ninja blender (72 oz)",
+      "manufacturer": "Ninja",
+      "model": "Unknown",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_exterior",
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "blender_ninja_single_cup_1",
+      "parentId": "blender_ninja_72oz",
+      "name": "Ninja single-serve cup + blade attachment",
+      "category": "accessory_attachment",
+      "subtype": "blender_cup",
+      "quantity": 1,
+      "capabilities": [
+        "cap.blend_single_serve"
+      ],
+      "officialName": "Ninja single-serve cup + blade attachment",
+      "manufacturer": "Ninja",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "blender_ninja_single_cup_2",
+      "parentId": "blender_ninja_72oz",
+      "name": "Ninja single-serve cup + blade attachment",
+      "category": "accessory_attachment",
+      "subtype": "blender_cup",
+      "quantity": 1,
+      "capabilities": [
+        "cap.blend_single_serve"
+      ],
+      "officialName": "Ninja single-serve cup + blade attachment",
+      "manufacturer": "Ninja",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "food_processor_breville_sous_chef_16cup",
+      "name": "Breville Sous Chef 16 Cup Food Processor",
+      "category": "appliance_countertop",
+      "subtype": "food_processor",
+      "quantity": 1,
+      "capabilities": [
+        "cap.food_process",
+        "cap.slice",
+        "cap.shred",
+        "cap.dice",
+        "cap.julienne",
+        "cap.knead_dough",
+        "cap.whisk"
+      ],
+      "specs": {
+        "capacity_cups": 16
+      },
+      "notes": "Attachments modeled below.",
+      "officialName": "Breville Sous Chef 16 Cup Food Processor (Peel & Dice)",
+      "manufacturer": "Breville",
+      "model": "BFP820BAL",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_exterior",
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "fp_breville_dicing_kit_12mm",
+      "parentId": "food_processor_breville_sous_chef_16cup",
+      "name": "12mm dicing kit",
+      "category": "accessory_attachment",
+      "subtype": "dicing_kit",
+      "quantity": 1,
+      "capabilities": [
+        "cap.dice_12mm"
+      ],
+      "officialName": "12mm dicing kit",
+      "manufacturer": "Breville",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "fp_breville_peeling_disc",
+      "parentId": "food_processor_breville_sous_chef_16cup",
+      "name": "Peeling disc",
+      "category": "accessory_attachment",
+      "subtype": "peeling_disc",
+      "quantity": 1,
+      "capabilities": [
+        "cap.peel"
+      ],
+      "officialName": "Peeling disc",
+      "manufacturer": "Breville",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "fp_breville_s_blade",
+      "parentId": "food_processor_breville_sous_chef_16cup",
+      "name": "Micro-serrated S-blade",
+      "category": "accessory_attachment",
+      "subtype": "blade",
+      "quantity": 1,
+      "capabilities": [
+        "cap.chop",
+        "cap.mince",
+        "cap.puree"
+      ],
+      "officialName": "Micro-serrated S-blade",
+      "manufacturer": "Breville",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "fp_breville_shredding_disc",
+      "parentId": "food_processor_breville_sous_chef_16cup",
+      "name": "Reversible shredding disc",
+      "category": "accessory_attachment",
+      "subtype": "shredding_disc",
+      "quantity": 1,
+      "capabilities": [
+        "cap.shred"
+      ],
+      "officialName": "Reversible shredding disc",
+      "manufacturer": "Breville",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "fp_breville_slicing_disc_variable",
+      "parentId": "food_processor_breville_sous_chef_16cup",
+      "name": "Variable slicing disc",
+      "category": "accessory_attachment",
+      "subtype": "slicing_disc",
+      "quantity": 1,
+      "capabilities": [
+        "cap.slice"
+      ],
+      "officialName": "Variable slicing disc",
+      "manufacturer": "Breville",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "fp_breville_julienne_disc",
+      "parentId": "food_processor_breville_sous_chef_16cup",
+      "name": "Julienne disc",
+      "category": "accessory_attachment",
+      "subtype": "julienne_disc",
+      "quantity": 1,
+      "capabilities": [
+        "cap.julienne"
+      ],
+      "officialName": "Julienne disc",
+      "manufacturer": "Breville",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "fp_breville_french_fry_disc",
+      "parentId": "food_processor_breville_sous_chef_16cup",
+      "name": "French fry cutting disc",
+      "category": "accessory_attachment",
+      "subtype": "fry_disc",
+      "quantity": 1,
+      "capabilities": [
+        "cap.cut_fry_shapes"
+      ],
+      "officialName": "French fry cutting disc",
+      "manufacturer": "Breville",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "fp_breville_whisking_disc",
+      "parentId": "food_processor_breville_sous_chef_16cup",
+      "name": "Whisking disc",
+      "category": "accessory_attachment",
+      "subtype": "whisk_disc",
+      "quantity": 1,
+      "capabilities": [
+        "cap.whisk"
+      ],
+      "officialName": "Whisking disc",
+      "manufacturer": "Breville",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "fp_breville_mini_blade",
+      "parentId": "food_processor_breville_sous_chef_16cup",
+      "name": "Mini blade",
+      "category": "accessory_attachment",
+      "subtype": "mini_blade",
+      "quantity": 1,
+      "capabilities": [
+        "cap.chop_small"
+      ],
+      "officialName": "Mini blade",
+      "manufacturer": "Breville",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "fp_breville_dough_blade",
+      "parentId": "food_processor_breville_sous_chef_16cup",
+      "name": "Dough blade",
+      "category": "accessory_attachment",
+      "subtype": "dough_blade",
+      "quantity": 1,
+      "capabilities": [
+        "cap.knead_dough"
+      ],
+      "officialName": "Dough blade",
+      "manufacturer": "Breville",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "fp_breville_cleaning_brush",
+      "parentId": "food_processor_breville_sous_chef_16cup",
+      "name": "Cleaning brush",
+      "category": "cleaning_tool",
+      "subtype": "brush",
+      "quantity": 1,
+      "capabilities": [
+        "cap.clean_small_parts"
+      ],
+      "officialName": "Cleaning brush",
+      "manufacturer": "Breville",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "rinse_after_use",
+          "air_dry"
+        ]
+      }
+    },
+    {
+      "id": "fp_breville_spatula_plastic",
+      "parentId": "food_processor_breville_sous_chef_16cup",
+      "name": "Plastic spatula",
+      "category": "utensil",
+      "subtype": "spatula",
+      "quantity": 1,
+      "capabilities": [
+        "cap.scrape"
+      ],
+      "officialName": "Plastic spatula",
+      "manufacturer": "Breville",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "fp_breville_storage_box",
+      "parentId": "food_processor_breville_sous_chef_16cup",
+      "name": "Attachment storage box",
+      "category": "storage",
+      "subtype": "storage_box",
+      "quantity": 1,
+      "capabilities": [
+        "cap.store_accessories"
+      ],
+      "officialName": "Attachment storage box",
+      "manufacturer": "Breville",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "dry_before_storage"
+        ]
+      }
+    },
+    {
+      "id": "immersion_blender_braun_mq7",
+      "name": "Braun MultiQuick 7 3-in-1 Immersion Blender",
+      "category": "appliance_countertop",
+      "subtype": "immersion_blender",
+      "quantity": 1,
+      "capabilities": [
+        "cap.blend",
+        "cap.puree",
+        "cap.emulsify"
+      ],
+      "officialName": "Braun MultiQuick 7 3-in-1 Immersion Blender",
+      "manufacturer": "Braun",
+      "model": "Unknown",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_exterior",
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "immersion_braun_food_dicer",
+      "parentId": "immersion_blender_braun_mq7",
+      "name": "Small food dicer attachment",
+      "category": "accessory_attachment",
+      "subtype": "dicer",
+      "quantity": 1,
+      "capabilities": [
+        "cap.dice_small"
+      ],
+      "officialName": "Small food dicer attachment",
+      "manufacturer": "Braun",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "immersion_braun_whisk_attachment",
+      "parentId": "immersion_blender_braun_mq7",
+      "name": "Whisk attachment",
+      "category": "accessory_attachment",
+      "subtype": "whisk",
+      "quantity": 1,
+      "capabilities": [
+        "cap.whisk"
+      ],
+      "officialName": "Whisk attachment",
+      "manufacturer": "Braun",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "immersion_braun_blending_cup",
+      "parentId": "immersion_blender_braun_mq7",
+      "name": "Blending cup",
+      "category": "container",
+      "subtype": "blending_cup",
+      "quantity": 1,
+      "capabilities": [
+        "cap.hold_ingredients"
+      ],
+      "officialName": "Blending cup",
+      "manufacturer": "Braun",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "toaster_2_slot",
+      "name": "Standard toaster",
+      "category": "appliance_countertop",
+      "subtype": "toaster",
+      "quantity": 1,
+      "capabilities": [
+        "cap.toast"
+      ],
+      "officialName": "Standard toaster (2 slots)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "empty_crumb_tray_if_present",
+          "wipe_exterior"
+        ]
+      }
+    },
+    {
+      "id": "kettle_smarter_ikettle_1_8l",
+      "name": "Smarter iKettle",
+      "category": "appliance_countertop",
+      "subtype": "kettle",
+      "quantity": 1,
+      "capabilities": [
+        "cap.boil_water"
+      ],
+      "specs": {
+        "capacity_l": 1.8
+      },
+      "officialName": "Smarter iKettle (1.8 L)",
+      "manufacturer": "Smarter",
+      "model": "iKettle",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "descale_periodically",
+          "wipe_exterior"
+        ]
+      }
+    },
+    {
+      "id": "instant_pot_duo_7in1",
+      "name": "Instant Pot Duo 7-in-1",
+      "category": "appliance_countertop",
+      "subtype": "multi_cooker",
+      "quantity": 1,
+      "capabilities": [
+        "cap.pressure_cook",
+        "cap.slow_cook",
+        "cap.rice_cook",
+        "cap.steam",
+        "cap.saute",
+        "cap.yogurt",
+        "cap.keep_warm",
+        "cap.sterilize"
+      ],
+      "specs": {
+        "capacity_qt": null
+      },
+      "officialName": "Instant Pot Duo 7-in-1 (app control)",
+      "manufacturer": "Instant Pot",
+      "model": "Duo",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_exterior",
+          "clean_after_use",
+          "clean_lid_and_seal"
+        ]
+      }
+    },
+    {
+      "id": "instant_pot_duo_crisp_8qt",
+      "name": "Instant Pot Duo Crisp",
+      "category": "appliance_countertop",
+      "subtype": "multi_cooker_air_fryer",
+      "quantity": 1,
+      "capabilities": [
+        "cap.pressure_cook",
+        "cap.air_fry",
+        "cap.roast_small",
+        "cap.bake_small",
+        "cap.dehydrate",
+        "cap.saute",
+        "cap.keep_warm"
+      ],
+      "specs": {
+        "capacity_qt": 8
+      },
+      "officialName": "Instant Pot Duo Crisp (8 qt) pressure cooker + air fryer",
+      "manufacturer": "Instant Pot",
+      "model": "Duo Crisp",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_exterior",
+          "clean_after_use",
+          "clean_lid_and_seal"
+        ]
+      }
+    },
+    {
+      "id": "nut_milk_bags_bellamei_200_micron",
+      "name": "Nut milk bag",
+      "category": "food_prep_tool",
+      "subtype": "straining_bag",
+      "quantity": 3,
+      "capabilities": [
+        "cap.strain_fine",
+        "cap.nut_milk"
+      ],
+      "officialName": "Nut milk bag (200 micron) reusable",
+      "manufacturer": "Bellamei",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "rinse_immediately",
+          "hand_wash",
+          "air_dry"
+        ]
+      }
+    },
+    {
+      "id": "soyabella_tribest_sb_130",
+      "name": "Tribest Soyabella SB-130 soy milk + nut milk maker",
+      "category": "appliance_countertop",
+      "subtype": "nut_milk_maker",
+      "quantity": 1,
+      "capabilities": [
+        "cap.nut_milk",
+        "cap.soy_milk",
+        "cap.heat",
+        "cap.blend"
+      ],
+      "officialName": "Tribest Soyabella SB-130 soy milk + nut milk maker",
+      "manufacturer": "Tribest",
+      "model": "SB-130",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_exterior",
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "growler_glass_32oz",
+      "name": "Glass growler",
+      "category": "drinkware",
+      "subtype": "growler",
+      "quantity": 5,
+      "capabilities": [
+        "cap.store_liquid"
+      ],
+      "officialName": "Glass growler (32 oz)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "dry_before_storage"
+        ]
+      }
+    },
+    {
+      "id": "growler_stainless_insulated_32oz",
+      "name": "Stainless steel insulated growler",
+      "category": "drinkware",
+      "subtype": "growler_insulated",
+      "quantity": 2,
+      "capabilities": [
+        "cap.store_liquid",
+        "cap.insulate"
+      ],
+      "officialName": "Stainless steel insulated growler (32 oz)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "dry_before_storage"
+        ]
+      }
+    },
+    {
+      "id": "storage_glasslock_set_20pc",
+      "name": "Glasslock tempered glass storage containers",
+      "category": "storage",
+      "subtype": "container_set",
+      "quantity": 1,
+      "capabilities": [
+        "cap.store_food",
+        "cap.meal_prep_storage"
+      ],
+      "safety": {
+        "microwaveSafe": true,
+        "ovenSafe": true
+      },
+      "specs": {
+        "sizes": [
+          "round: 1.6 cups (378mL) x2",
+          "round: 0.73 cups (173mL) x1",
+          "square: 1.5 cups (355mL) x2",
+          "square: 3.3 cups (781mL) x1",
+          "square: 6.0 cups (1.4L) x1",
+          "rect: 1.6 cups (378mL) x2",
+          "rect: 3.5 cups (828mL) x1"
+        ]
+      },
+      "officialName": "Glasslock tempered glass storage containers (20pc set; green lids; microwave & oven safe)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "dry_before_storage"
+        ]
+      }
+    },
+    {
+      "id": "storage_glasslock_set_28pc",
+      "name": "Snaplock lid Glasslock tempered glass storage containers",
+      "category": "storage",
+      "subtype": "container_set",
+      "quantity": 1,
+      "capabilities": [
+        "cap.store_food",
+        "cap.meal_prep_storage"
+      ],
+      "safety": {
+        "microwaveSafe": true,
+        "ovenSafe": true
+      },
+      "specs": {
+        "sizes": [
+          "rect: 2.0 cups (485mL) x4",
+          "square: 1.7 cups (405mL) x4",
+          "square: 3.8 cups (900mL) x2",
+          "round: 1.9 cups (450mL) x2",
+          "round: 3.6 cups (850mL) x2"
+        ]
+      },
+      "officialName": "Snaplock lid Glasslock tempered glass storage containers (28pc set; assorted lids; microwave & oven safe)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "dry_before_storage"
+        ]
+      }
+    },
+    {
+      "id": "fridge_haier_2_5cf",
+      "name": "Haier HNSE025BB refrigerator",
+      "category": "appliance_major",
+      "subtype": "refrigerator",
+      "quantity": 1,
+      "capabilities": [
+        "cap.refrigerate"
+      ],
+      "specs": {
+        "capacity_cuft": 2.5
+      },
+      "officialName": "Haier HNSE025BB refrigerator (2.5 cu ft)",
+      "manufacturer": "Haier",
+      "model": "HNSE025BB",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Installed",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_interior",
+          "wipe_exterior",
+          "clean_spills",
+          "deep_clean_periodically"
+        ]
+      }
+    },
+    {
+      "id": "freezer_5cf",
+      "name": "Freezer",
+      "category": "appliance_major",
+      "subtype": "freezer",
+      "quantity": 1,
+      "capabilities": [
+        "cap.freeze"
+      ],
+      "specs": {
+        "capacity_cuft": 5
+      },
+      "officialName": "Freezer (5 cu ft)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Installed",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_interior",
+          "wipe_exterior",
+          "defrost_if_needed",
+          "deep_clean_periodically"
+        ]
+      }
+    },
+    {
+      "id": "fridge_frigidaire_full_size",
+      "name": "Frigidaire refrigerator with freezer",
+      "category": "appliance_major",
+      "subtype": "refrigerator",
+      "quantity": 1,
+      "capabilities": [
+        "cap.refrigerate",
+        "cap.freeze"
+      ],
+      "specs": {
+        "width_in_range": [
+          30,
+          36
+        ],
+        "height_in_range": [
+          66,
+          70
+        ],
+        "depth_in_range": [
+          29,
+          36
+        ]
+      },
+      "officialName": "Frigidaire refrigerator with freezer (approx 30–36\" W, 66–70\" H, 29–36\" D)",
+      "manufacturer": "Frigidaire",
+      "model": "Unknown",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Installed",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_interior",
+          "wipe_exterior",
+          "clean_spills",
+          "deep_clean_periodically"
+        ]
+      }
+    },
+    {
+      "id": "cookware_cuisinart_ceramic_nonstick_1_5qt_saucepan",
+      "name": "1.5-qt saucepan with cover",
+      "category": "cookware",
+      "subtype": "saucepan",
+      "quantity": 1,
+      "capabilities": [
+        "cap.simmer",
+        "cap.boil",
+        "cap.sauce"
+      ],
+      "specs": {
+        "capacity_qt": 1.5
+      },
+      "officialName": "1.5-qt saucepan with cover (ceramic nonstick)",
+      "manufacturer": "Cuisinart",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "avoid_abrasives"
+        ]
+      }
+    },
+    {
+      "id": "cookware_cuisinart_ceramic_nonstick_2_5qt_saucepan",
+      "name": "2.5-qt saucepan with cover",
+      "category": "cookware",
+      "subtype": "saucepan",
+      "quantity": 1,
+      "capabilities": [
+        "cap.simmer",
+        "cap.boil",
+        "cap.sauce"
+      ],
+      "specs": {
+        "capacity_qt": 2.5
+      },
+      "officialName": "2.5-qt saucepan with cover (ceramic nonstick)",
+      "manufacturer": "Cuisinart",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "avoid_abrasives"
+        ]
+      }
+    },
+    {
+      "id": "cookware_cuisinart_ceramic_nonstick_3qt_saute_pan",
+      "name": "3-qt sauté pan with cover",
+      "category": "cookware",
+      "subtype": "saute_pan",
+      "quantity": 1,
+      "capabilities": [
+        "cap.saute",
+        "cap.sear",
+        "cap.simmer"
+      ],
+      "specs": {
+        "capacity_qt": 3
+      },
+      "officialName": "3-qt sauté pan with cover (ceramic nonstick)",
+      "manufacturer": "Cuisinart",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "avoid_abrasives"
+        ]
+      }
+    },
+    {
+      "id": "cookware_cuisinart_ceramic_nonstick_6qt_stockpot",
+      "name": "6-qt stockpot with cover",
+      "category": "cookware",
+      "subtype": "stockpot",
+      "quantity": 1,
+      "capabilities": [
+        "cap.boil",
+        "cap.soup",
+        "cap.stew"
+      ],
+      "specs": {
+        "capacity_qt": 6
+      },
+      "officialName": "6-qt stockpot with cover (ceramic nonstick)",
+      "manufacturer": "Cuisinart",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "avoid_abrasives"
+        ]
+      }
+    },
+    {
+      "id": "cookware_cuisinart_ceramic_nonstick_8in_skillet",
+      "name": "8-inch skillet",
+      "category": "cookware",
+      "subtype": "skillet",
+      "quantity": 1,
+      "capabilities": [
+        "cap.saute",
+        "cap.sear",
+        "cap.fry"
+      ],
+      "specs": {
+        "diameter_in": 8
+      },
+      "officialName": "8-inch skillet (ceramic nonstick)",
+      "manufacturer": "Cuisinart",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "avoid_abrasives"
+        ]
+      }
+    },
+    {
+      "id": "cookware_cuisinart_ceramic_nonstick_10in_skillet",
+      "name": "10-inch skillet",
+      "category": "cookware",
+      "subtype": "skillet",
+      "quantity": 1,
+      "capabilities": [
+        "cap.saute",
+        "cap.sear",
+        "cap.fry"
+      ],
+      "specs": {
+        "diameter_in": 10
+      },
+      "officialName": "10-inch skillet (ceramic nonstick)",
+      "manufacturer": "Cuisinart",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "avoid_abrasives"
+        ]
+      }
+    },
+    {
+      "id": "cookware_steamer_insert_18cm",
+      "name": "18cm steamer insert",
+      "category": "cookware",
+      "subtype": "steamer_insert",
+      "quantity": 1,
+      "capabilities": [
+        "cap.steam"
+      ],
+      "officialName": "18cm steamer insert",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "avoid_abrasives"
+        ]
+      }
+    },
+    {
+      "id": "bakeware_glass_pans_with_lids",
+      "name": "Standard glass cooking pans with plastic lids",
+      "category": "bakeware",
+      "subtype": "baking_dish",
+      "quantity": 2,
+      "capabilities": [
+        "cap.bake",
+        "cap.roast",
+        "cap.store_food"
+      ],
+      "notes": "Sizes not provided; add dimensions later.",
+      "officialName": "Standard glass cooking pans with plastic lids",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "avoid_abrasives"
+        ]
+      }
+    },
+    {
+      "id": "bakeware_excelsteel_roasting_pan",
+      "name": "ExcelSteel 594 stainless roasting pan",
+      "category": "bakeware",
+      "subtype": "roasting_pan",
+      "quantity": 1,
+      "capabilities": [
+        "cap.roast"
+      ],
+      "officialName": "ExcelSteel 594 stainless roasting pan",
+      "manufacturer": "ExcelSteel",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "avoid_abrasives"
+        ]
+      }
+    },
+    {
+      "id": "bakeware_teamfar_sheet_rack_set",
+      "name": "TeamFar baking sheet with rack set",
+      "category": "bakeware",
+      "subtype": "sheet_pan_and_rack",
+      "quantity": 1,
+      "capabilities": [
+        "cap.bake",
+        "cap.roast",
+        "cap.cool_on_rack"
+      ],
+      "notes": "If you want precision, split into separate sheet + rack items.",
+      "officialName": "TeamFar baking sheet with rack set (6 pieces total)",
+      "manufacturer": "TeamFar",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "avoid_abrasives"
+        ]
+      }
+    },
+    {
+      "id": "cutting_boards_caraway_set",
+      "name": "Caraway cutting board set",
+      "category": "set",
+      "subtype": "cutting_board_set",
+      "quantity": 1,
+      "capabilities": [
+        "cap.cut_on_board",
+        "cap.food_prep_surface"
+      ],
+      "officialName": "Caraway cutting board set (large/medium/small + storage piece)",
+      "manufacturer": "Caraway",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "mixed",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "utensils_caraway_wood_set",
+      "name": "Caraway wooden utensil set",
+      "category": "set",
+      "subtype": "utensil_set",
+      "quantity": 1,
+      "capabilities": [
+        "cap.stir",
+        "cap.scrape",
+        "cap.flip",
+        "cap.serve",
+        "cap.tongs_grip"
+      ],
+      "officialName": "Caraway wooden utensil set (spatula, scraper, spoon, server, tongs)",
+      "manufacturer": "Caraway",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "no",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "frother_wand",
+      "name": "Milk frother wand",
+      "category": "utensil",
+      "subtype": "frother",
+      "quantity": 1,
+      "capabilities": [
+        "cap.froth"
+      ],
+      "officialName": "Milk frother wand",
+      "manufacturer": "Zulay Kitchen",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "hand_whisk_medium",
+      "name": "Hand whisk",
+      "category": "utensil",
+      "subtype": "whisk",
+      "quantity": 1,
+      "capabilities": [
+        "cap.whisk"
+      ],
+      "officialName": "Hand whisk (medium)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "hand_whisk_small",
+      "name": "Hand whisk",
+      "category": "utensil",
+      "subtype": "whisk",
+      "quantity": 1,
+      "capabilities": [
+        "cap.whisk_small"
+      ],
+      "officialName": "Hand whisk (small)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "mason_jars_various_unbounded",
+      "name": "Ball/Mason jars",
+      "category": "storage",
+      "subtype": "jar",
+      "quantity": null,
+      "quantityNote": "Assume unbounded for now; clean up later.",
+      "capabilities": [
+        "cap.store_food",
+        "cap.ferment_jar",
+        "cap.canning_jar",
+        "cap.vacuum_seal_jar_compatible"
+      ],
+      "officialName": "Ball/Mason jars (various sizes)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "dry_before_storage"
+        ]
+      }
+    },
+    {
+      "id": "mixing_bowls_glass_set",
+      "name": "Glass mixing bowls with plastic lids",
+      "category": "set",
+      "subtype": "mixing_bowls",
+      "quantity": 1,
+      "capabilities": [
+        "cap.mix",
+        "cap.store_food"
+      ],
+      "officialName": "Glass mixing bowls with plastic lids (large/medium/small/very small)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "mixed",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "bowls_ceramic_set",
+      "name": "Ceramic bowls",
+      "category": "set",
+      "subtype": "bowls",
+      "quantity": 1,
+      "capabilities": [
+        "cap.mix",
+        "cap.serve"
+      ],
+      "officialName": "Ceramic bowls (large/medium/small; mixing or serving; no lids)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "mixed",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "beeswax_wraps",
+      "name": "Beeswax wraps",
+      "category": "consumable",
+      "subtype": "wrap",
+      "quantity": null,
+      "capabilities": [
+        "cap.wrap_cover_food"
+      ],
+      "officialName": "Beeswax wraps",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "no",
+        "cleaningNeeds": []
+      }
+    },
+    {
+      "id": "measuring_cup_pyrex_500ml",
+      "name": "Pyrex measuring cup",
+      "category": "measuring_tool",
+      "subtype": "measuring_cup",
+      "quantity": 1,
+      "capabilities": [
+        "cap.measure_volume"
+      ],
+      "officialName": "Pyrex measuring cup (500 mL max)",
+      "manufacturer": "Pyrex",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "measuring_cup_pyrex_250ml",
+      "name": "Pyrex measuring cup",
+      "category": "measuring_tool",
+      "subtype": "measuring_cup",
+      "quantity": 1,
+      "capabilities": [
+        "cap.measure_volume_small"
+      ],
+      "officialName": "Pyrex measuring cup (250 mL max)",
+      "manufacturer": "Pyrex",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "strainers_pineapple_holes_set",
+      "name": "Stainless steel strainers with pineapple-shaped holes",
+      "category": "set",
+      "subtype": "strainers",
+      "quantity": 1,
+      "capabilities": [
+        "cap.strain",
+        "cap.rinse"
+      ],
+      "officialName": "Stainless steel strainers with pineapple-shaped holes (large/medium/small)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "mixed",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "prep_set_joseph_joseph_nest_9pc",
+      "name": "Joseph Joseph Nest stainless prep set",
+      "category": "set",
+      "subtype": "prep_set",
+      "quantity": 1,
+      "capabilities": [
+        "cap.mix",
+        "cap.strain",
+        "cap.rinse",
+        "cap.measure_volume_set"
+      ],
+      "officialName": "Joseph Joseph Nest stainless prep set (2 bowls, sieve, colander, 5 measuring cups)",
+      "manufacturer": "Joseph Joseph",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "mixed",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "pressure_canner_all_american_921",
+      "name": "All American 1930 pressure cooker/canner",
+      "category": "cookware",
+      "subtype": "pressure_canner",
+      "quantity": 1,
+      "capabilities": [
+        "cap.pressure_can",
+        "cap.pressure_cook_large"
+      ],
+      "specs": {
+        "capacity_qt": 21.5
+      },
+      "officialName": "All American 1930 pressure cooker/canner (model 921, 21.5 qt)",
+      "manufacturer": "All American",
+      "model": "921",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "avoid_abrasives"
+        ]
+      }
+    },
+    {
+      "id": "popcorn_popper_ecolution_micropop",
+      "name": "Ecolution Micro-Pop microwave popcorn popper",
+      "category": "food_prep_tool",
+      "subtype": "popcorn_popper",
+      "quantity": 1,
+      "capabilities": [
+        "cap.popcorn_microwave"
+      ],
+      "officialName": "Ecolution Micro-Pop microwave popcorn popper",
+      "manufacturer": "Ecolution",
+      "model": "Micro-Pop",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "vacuum_sealer_foodsaver_v4400",
+      "name": "FoodSaver V4400 vacuum sealer",
+      "category": "appliance_countertop",
+      "subtype": "vacuum_sealer",
+      "quantity": 1,
+      "capabilities": [
+        "cap.vacuum_seal_bags",
+        "cap.vacuum_seal_accessory_hose"
+      ],
+      "officialName": "FoodSaver V4400 vacuum sealer",
+      "manufacturer": "FoodSaver",
+      "model": "V4400",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_exterior",
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "foodsaver_jar_sealer_accessory",
+      "parentId": "vacuum_sealer_foodsaver_v4400",
+      "name": "FoodSaver jar sealer + accessory hose",
+      "category": "accessory_attachment",
+      "subtype": "jar_sealer",
+      "quantity": 1,
+      "capabilities": [
+        "cap.vacuum_seal_jars"
+      ],
+      "officialName": "FoodSaver jar sealer + accessory hose (regular & wide mouth Mason jars)",
+      "manufacturer": "FoodSaver",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "clean_crevices_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "tongs_mjiya_silicone_9in",
+      "name": "Silicone kitchen tongs",
+      "category": "utensil",
+      "subtype": "tongs",
+      "quantity": 1,
+      "capabilities": [
+        "cap.tongs_grip"
+      ],
+      "safety": {
+        "maxTempF": 480
+      },
+      "officialName": "Silicone kitchen tongs (9 inch; heat resistant to 480F)",
+      "manufacturer": "MJIYA",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "scoop_stainless_6oz",
+      "name": "Stainless utility scoop",
+      "category": "utensil",
+      "subtype": "scoop",
+      "quantity": 1,
+      "capabilities": [
+        "cap.scoop"
+      ],
+      "officialName": "Stainless utility scoop (6 oz)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "coffee_stirrers_stainless_10pk",
+      "name": "Stainless coffee/drink stirrers",
+      "category": "utensil",
+      "subtype": "stirrers",
+      "quantity": 10,
+      "capabilities": [
+        "cap.stir"
+      ],
+      "officialName": "Stainless coffee/drink stirrers (10 pack)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "tofu_press_raw_rutes",
+      "name": "Tofu press",
+      "category": "food_prep_tool",
+      "subtype": "press",
+      "quantity": 1,
+      "capabilities": [
+        "cap.press_tofu",
+        "cap.press_paneer"
+      ],
+      "officialName": "Tofu press (stainless; also for paneer)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "funnels_stainless_set",
+      "name": "Stainless kitchen funnels set",
+      "category": "set",
+      "subtype": "funnels",
+      "quantity": 1,
+      "capabilities": [
+        "cap.funnel_transfer"
+      ],
+      "officialName": "Stainless kitchen funnels set (3) + cleaning brushes (2)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "mixed",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "canning_pot_concord_20qt_set",
+      "name": "CONCORD 20 qt stainless canning pot set",
+      "category": "set",
+      "subtype": "canning_set",
+      "quantity": 1,
+      "capabilities": [
+        "cap.water_bath_can",
+        "cap.jar_lift",
+        "cap.canning_rack"
+      ],
+      "officialName": "CONCORD 20 qt stainless canning pot set (rack, tongs, jar lifter, funnel, wrench, lid lifter, mixer/measurer)",
+      "manufacturer": "CONCORD",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "mixed",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "strainers_livefresh_fine_mesh_set3",
+      "name": "LiveFresh fine mesh strainer set",
+      "category": "set",
+      "subtype": "fine_mesh_strainers",
+      "quantity": 1,
+      "capabilities": [
+        "cap.strain_fine",
+        "cap.rinse_grains"
+      ],
+      "officialName": "LiveFresh fine mesh strainer set (3)",
+      "manufacturer": "LiveFresh",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "mixed",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "tea_infuser_set_numola",
+      "name": "Loose leaf tea infuser set",
+      "category": "set",
+      "subtype": "tea_infuser",
+      "quantity": 1,
+      "capabilities": [
+        "cap.infuse_tea"
+      ],
+      "officialName": "Loose leaf tea infuser set (tea balls + scoop + drip trays)",
+      "manufacturer": "Numola",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "mixed",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "orange_peelers_set2",
+      "name": "Orange peelers",
+      "category": "food_prep_tool",
+      "subtype": "peeler_citrus",
+      "quantity": 2,
+      "capabilities": [
+        "cap.peel_citrus"
+      ],
+      "officialName": "Orange peelers (set of 2)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "kitchen_shears_gidli",
+      "name": "Kitchen shears",
+      "category": "cutlery",
+      "subtype": "shears",
+      "quantity": 1,
+      "capabilities": [
+        "cap.cut",
+        "cap.trim"
+      ],
+      "officialName": "Kitchen shears (heavy duty; includes seafood scissors)",
+      "manufacturer": "Gidli",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "no",
+        "cleaningNeeds": [
+          "hand_wash",
+          "dry_immediately",
+          "sharpen_periodically"
+        ]
+      }
+    },
+    {
+      "id": "coffee_brewer_bonavita_bv1900ts",
+      "name": "Bonavita BV1900TS 8-cup coffee brewer",
+      "category": "appliance_countertop",
+      "subtype": "coffee_maker",
+      "quantity": 1,
+      "capabilities": [
+        "cap.brew_coffee"
+      ],
+      "officialName": "Bonavita BV1900TS 8-cup coffee brewer",
+      "manufacturer": "Bonavita",
+      "model": "BV1900TS",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "descale_periodically",
+          "wipe_exterior"
+        ]
+      }
+    },
+    {
+      "id": "pitcher_glass_susteas_2l",
+      "name": "Glass pitcher with lid",
+      "category": "drinkware",
+      "subtype": "pitcher",
+      "quantity": 1,
+      "capabilities": [
+        "cap.store_liquid",
+        "cap.pour"
+      ],
+      "officialName": "Glass pitcher with lid (2.0 L / 68 oz)",
+      "manufacturer": "SUSTEAS",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "dry_before_storage"
+        ]
+      }
+    },
+    {
+      "id": "fermentation_weights_glass_set4",
+      "name": "Glass fermentation weights",
+      "category": "set",
+      "subtype": "fermentation_weights",
+      "quantity": 1,
+      "capabilities": [
+        "cap.ferment"
+      ],
+      "officialName": "Glass fermentation weights (set of 4; wide mouth Mason jars)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "mixed",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "candy_molds_dinosaur_set",
+      "name": "Mini dinosaur silicone candy/gummy molds",
+      "category": "set",
+      "subtype": "molds",
+      "quantity": 1,
+      "capabilities": [
+        "cap.mold_gummies",
+        "cap.mold_candy"
+      ],
+      "officialName": "Mini dinosaur silicone candy/gummy molds (4 pack) + droppers",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "mixed",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "containers_collapsible_set4",
+      "name": "Collapsible food storage containers with lids",
+      "category": "storage",
+      "subtype": "collapsible_containers",
+      "quantity": 1,
+      "capabilities": [
+        "cap.store_food",
+        "cap.meal_prep_storage"
+      ],
+      "safety": {
+        "microwaveSafe": true,
+        "freezerSafe": true,
+        "dishwasherSafe": true
+      },
+      "officialName": "Collapsible food storage containers with lids (set of 4)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "yes",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "dry_before_storage"
+        ]
+      }
+    },
+    {
+      "id": "popsicle_molds_zoku_mod_pops",
+      "name": "ZOKU Mod Pops popsicle molds",
+      "category": "food_prep_tool",
+      "subtype": "popsicle_molds",
+      "quantity": 1,
+      "capabilities": [
+        "cap.freeze_pops"
+      ],
+      "officialName": "ZOKU Mod Pops popsicle molds (6 classic molds in one tray)",
+      "manufacturer": "Zoku",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "ice_trays_silicone_hexagon",
+      "name": "Silicone hexagon ice trays",
+      "category": "food_prep_tool",
+      "subtype": "ice_tray",
+      "quantity": 3,
+      "capabilities": [
+        "cap.make_ice"
+      ],
+      "officialName": "Silicone hexagon ice trays (20 ice cubes each)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "carafe_glass_hiware_35oz",
+      "name": "Hiware glass carafe with flip-top lid",
+      "category": "drinkware",
+      "subtype": "carafe",
+      "quantity": 1,
+      "capabilities": [
+        "cap.store_liquid",
+        "cap.pour"
+      ],
+      "officialName": "Hiware glass carafe with flip-top lid (35 oz)",
+      "manufacturer": "Hiware",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "dry_before_storage"
+        ]
+      }
+    },
+    {
+      "id": "french_press_hydroflask",
+      "name": "Hydroflask French press",
+      "category": "food_prep_tool",
+      "subtype": "french_press",
+      "quantity": 1,
+      "capabilities": [
+        "cap.french_press_coffee",
+        "cap.french_press_tea"
+      ],
+      "officialName": "Hydroflask French press",
+      "manufacturer": "Hydro Flask",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "rolling_pin_wood",
+      "name": "Wooden rolling pin",
+      "category": "food_prep_tool",
+      "subtype": "rolling_pin",
+      "quantity": 1,
+      "capabilities": [
+        "cap.roll_dough"
+      ],
+      "officialName": "Wooden rolling pin",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "no",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "tea_set_zens_japanese_27oz",
+      "name": "Japanese teapot set",
+      "category": "set",
+      "subtype": "tea_set",
+      "quantity": 1,
+      "capabilities": [
+        "cap.infuse_tea",
+        "cap.serve_tea"
+      ],
+      "officialName": "Japanese teapot set (27 oz ceramic teapot + 4 cups; fine strainer)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "mixed",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "pitcher_glass_large",
+      "name": "Large glass pitcher",
+      "category": "drinkware",
+      "subtype": "pitcher",
+      "quantity": 1,
+      "capabilities": [
+        "cap.store_liquid",
+        "cap.pour"
+      ],
+      "officialName": "Large glass pitcher",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "dry_before_storage"
+        ]
+      }
+    },
+    {
+      "id": "pitcher_plastic_tall_32oz",
+      "name": "Tall skinny plastic pitcher with sealable lid",
+      "category": "drinkware",
+      "subtype": "pitcher",
+      "quantity": 2,
+      "capabilities": [
+        "cap.store_liquid",
+        "cap.pour"
+      ],
+      "officialName": "Tall skinny plastic pitcher with sealable lid (32 oz)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "dry_before_storage"
+        ]
+      }
+    },
+    {
+      "id": "pitcher_plastic_carbon_filter",
+      "name": "Plastic water pitcher with carbon filter",
+      "category": "appliance_countertop",
+      "subtype": "water_filter_pitcher",
+      "quantity": 2,
+      "capabilities": [
+        "cap.filter_water",
+        "cap.store_liquid"
+      ],
+      "officialName": "Plastic water pitcher with carbon filter",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wash_pitcher",
+          "replace_filter_periodically"
+        ]
+      }
+    },
+    {
+      "id": "water_source_ro",
+      "name": "RO water source",
+      "category": "fixture",
+      "subtype": "reverse_osmosis_water",
+      "quantity": 1,
+      "capabilities": [
+        "cap.filtered_water"
+      ],
+      "officialName": "RO water source",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Installed",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_clean"
+        ]
+      }
+    },
+    {
+      "id": "dishwasher_standard",
+      "name": "Standard dishwasher",
+      "category": "appliance_major",
+      "subtype": "dishwasher",
+      "quantity": 1,
+      "capabilities": [
+        "cap.dishwash"
+      ],
+      "officialName": "Standard dishwasher (top + bottom rack)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Unknown",
+      "kitchenLocation": "Installed",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "clean_filter_periodically",
+          "wipe_exterior",
+          "run_clean_cycle_periodically"
+        ]
+      }
+    },
+    {
+      "id": "sink_kitchen",
+      "name": "Kitchen sink",
+      "category": "fixture",
+      "subtype": "sink",
+      "quantity": 1,
+      "capabilities": [
+        "cap.wash_by_hand"
+      ],
+      "officialName": "Kitchen sink",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Installed",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": [
+          "wipe_clean"
+        ]
+      }
+    },
+    {
+      "id": "brush_bottle_curly",
+      "name": "Curly bottle brush",
+      "category": "cleaning_tool",
+      "subtype": "bottle_brush",
+      "quantity": 1,
+      "capabilities": [
+        "cap.clean_bottles"
+      ],
+      "officialName": "Curly bottle brush",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "rinse_after_use",
+          "air_dry"
+        ]
+      }
+    },
+    {
+      "id": "brush_bottle_old_school",
+      "name": "Old school bottle brush",
+      "category": "cleaning_tool",
+      "subtype": "bottle_brush",
+      "quantity": 1,
+      "capabilities": [
+        "cap.clean_bottles"
+      ],
+      "officialName": "Old school bottle brush",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "rinse_after_use",
+          "air_dry"
+        ]
+      }
+    },
+    {
+      "id": "cleaner_tool_mueller_chopper_rake",
+      "name": "Vegetable chopper cleaning tool rake",
+      "category": "cleaning_tool",
+      "subtype": "cleaning_tool",
+      "quantity": 2,
+      "capabilities": [
+        "cap.clean_small_parts"
+      ],
+      "officialName": "Vegetable chopper cleaning tool rake (for Mueller chopper)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "rinse_after_use",
+          "air_dry"
+        ]
+      }
+    },
+    {
+      "id": "brush_dish",
+      "name": "Dish brush",
+      "category": "cleaning_tool",
+      "subtype": "brush",
+      "quantity": 1,
+      "capabilities": [
+        "cap.clean_dishes"
+      ],
+      "officialName": "Dish brush",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "rinse_after_use",
+          "air_dry"
+        ]
+      }
+    },
+    {
+      "id": "brush_vegetable",
+      "name": "Vegetable brush",
+      "category": "cleaning_tool",
+      "subtype": "brush",
+      "quantity": 1,
+      "capabilities": [
+        "cap.scrub_produce"
+      ],
+      "officialName": "Vegetable brush",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "rinse_after_use",
+          "air_dry"
+        ]
+      }
+    },
+    {
+      "id": "soap_dawn",
+      "name": "Dawn dish soap",
+      "category": "cleaning_consumable",
+      "subtype": "soap",
+      "quantity": null,
+      "capabilities": [
+        "cap.clean_dishes"
+      ],
+      "officialName": "Dawn dish soap",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "not_applicable",
+        "cleaningNeeds": []
+      }
+    },
+    {
+      "id": "can_opener_zyliss_lock_n_lift",
+      "name": "Manual can opener",
+      "category": "tool_opening",
+      "subtype": "can_opener",
+      "quantity": 1,
+      "capabilities": [
+        "cap.open_cans"
+      ],
+      "officialName": "Manual can opener (locking; lid lifter magnet)",
+      "manufacturer": "Zyliss",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "hand_wash",
+          "dry_immediately",
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "vegetable_chopper_mueller_pro",
+      "name": "Mueller Pro Series Vegetable Chopper",
+      "category": "food_prep_tool",
+      "subtype": "vegetable_chopper",
+      "quantity": 1,
+      "capabilities": [
+        "cap.chop",
+        "cap.dice_small",
+        "cap.dice_medium"
+      ],
+      "officialName": "Mueller Pro Series Vegetable Chopper (2-blade + small/medium dicer attachments)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "corn_stripper_international_yellow_deluxe",
+      "name": "Corn stripper",
+      "category": "food_prep_tool",
+      "subtype": "corn_stripper",
+      "quantity": 1,
+      "capabilities": [
+        "cap.strip_corn"
+      ],
+      "officialName": "Corn stripper",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "pizza_cutter",
+      "name": "Pizza cutter",
+      "category": "food_prep_tool",
+      "subtype": "pizza_cutter",
+      "quantity": 1,
+      "capabilities": [
+        "cap.cut_pizza"
+      ],
+      "officialName": "Pizza cutter",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "clips_oxo_magnetic_4pk",
+      "name": "Magnetic all-purpose clips",
+      "category": "food_prep_tool",
+      "subtype": "clips",
+      "quantity": 4,
+      "capabilities": [
+        "cap.clip_bags"
+      ],
+      "officialName": "Magnetic all-purpose clips (4 pack)",
+      "manufacturer": "OXO",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "wipe_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "bag_sealing_clips_fancer_30pc",
+      "name": "Bag sealing clips",
+      "category": "food_prep_tool",
+      "subtype": "clips",
+      "quantity": 30,
+      "capabilities": [
+        "cap.clip_bags"
+      ],
+      "officialName": "Bag sealing clips (30 pcs)",
+      "manufacturer": "FANCER",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "wipe_if_needed"
+        ]
+      }
+    },
+    {
+      "id": "measuring_spoons_magnetic_set",
+      "name": "Magnetic measuring spoons set",
+      "category": "set",
+      "subtype": "measuring_spoons",
+      "quantity": 1,
+      "capabilities": [
+        "cap.measure_small_volume"
+      ],
+      "officialName": "Magnetic measuring spoons set (1 Tbsp, 1/2 Tbsp, 1 tsp, 3/4 tsp, 1/2 tsp, 1/4 tsp, 1/8 tsp + leveler)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "mixed",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "peeler_plastic_basic",
+      "name": "Plastic peeler",
+      "category": "food_prep_tool",
+      "subtype": "peeler",
+      "quantity": 1,
+      "capabilities": [
+        "cap.peel"
+      ],
+      "officialName": "Plastic peeler",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "peeler_deiss_dual_julienne",
+      "name": "Dual julienne peeler + vegetable peeler",
+      "category": "food_prep_tool",
+      "subtype": "peeler_julienne",
+      "quantity": 1,
+      "capabilities": [
+        "cap.peel",
+        "cap.julienne",
+        "cap.zoodles"
+      ],
+      "officialName": "Dual julienne peeler + vegetable peeler",
+      "manufacturer": "Deiss",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "apple_cutter_push_down",
+      "name": "Push-down apple cutter + corer",
+      "category": "food_prep_tool",
+      "subtype": "fruit_cutter",
+      "quantity": 1,
+      "capabilities": [
+        "cap.core_apple",
+        "cap.slice_apple",
+        "cap.dice_medium",
+        "cap.slice_peach"
+      ],
+      "officialName": "Push-down apple cutter + corer (includes medium dicer + peach slicer attachments)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "manual_juicer_17oz",
+      "name": "Manual juicer / fruit squeezer",
+      "category": "food_prep_tool",
+      "subtype": "juicer_manual",
+      "quantity": 1,
+      "capabilities": [
+        "cap.juice_citrus",
+        "cap.strain"
+      ],
+      "officialName": "Manual juicer / fruit squeezer (17 oz; strainer; grater lid)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "honey_dippers_small_wood",
+      "name": "Small wooden honey dip sticks",
+      "category": "food_prep_tool",
+      "subtype": "honey_dipper",
+      "quantity": 3,
+      "capabilities": [
+        "cap.drizzle"
+      ],
+      "officialName": "Small wooden honey dip sticks",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "no",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "bottle_opener",
+      "name": "Bottle opener",
+      "category": "tool_opening",
+      "subtype": "bottle_opener",
+      "quantity": 1,
+      "capabilities": [
+        "cap.open_bottles"
+      ],
+      "officialName": "Bottle opener",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "hand_wash",
+          "dry_immediately",
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "wine_opener",
+      "name": "Wine bottle opener",
+      "category": "tool_opening",
+      "subtype": "corkscrew",
+      "quantity": 1,
+      "capabilities": [
+        "cap.open_wine"
+      ],
+      "officialName": "Wine bottle opener",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "hand_wash",
+          "dry_immediately",
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "garlic_rocker_joseph_joseph",
+      "name": "Garlic rocker",
+      "category": "food_prep_tool",
+      "subtype": "garlic_press",
+      "quantity": 1,
+      "capabilities": [
+        "cap.crush_garlic"
+      ],
+      "officialName": "Garlic rocker",
+      "manufacturer": "Joseph Joseph",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "black_garlic_sleeve",
+      "name": "Black garlic sleeve",
+      "category": "food_prep_tool",
+      "subtype": "peeling_aid",
+      "quantity": 1,
+      "capabilities": [
+        "cap.peel_garlic"
+      ],
+      "officialName": "Black garlic sleeve (for removing outer layer)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "potato_masher",
+      "name": "Potato masher",
+      "category": "utensil",
+      "subtype": "masher",
+      "quantity": 1,
+      "capabilities": [
+        "cap.mash"
+      ],
+      "officialName": "Potato masher (hand)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "ladle_soup",
+      "name": "Soup ladle",
+      "category": "utensil",
+      "subtype": "ladle",
+      "quantity": 1,
+      "capabilities": [
+        "cap.ladle"
+      ],
+      "officialName": "Soup ladle",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "scale_mini_digital",
+      "name": "Mini digital scale",
+      "category": "measuring_tool",
+      "subtype": "scale",
+      "quantity": 1,
+      "capabilities": [
+        "cap.measure_weight"
+      ],
+      "officialName": "Mini digital scale",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "wipe_exterior",
+          "avoid_water_submersion"
+        ]
+      }
+    },
+    {
+      "id": "zester_grater",
+      "name": "Zester/grater",
+      "category": "food_prep_tool",
+      "subtype": "zester",
+      "quantity": 1,
+      "capabilities": [
+        "cap.zest",
+        "cap.grate_fine"
+      ],
+      "officialName": "Zester/grater",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "funnel_plastic_wide_mouth_mason",
+      "name": "Plastic funnel for wide mouth Mason jars",
+      "category": "food_prep_tool",
+      "subtype": "funnel",
+      "quantity": 1,
+      "capabilities": [
+        "cap.funnel_transfer"
+      ],
+      "officialName": "Plastic funnel for wide mouth Mason jars",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use"
+        ]
+      }
+    },
+    {
+      "id": "cutting_glove",
+      "name": "Cutting glove",
+      "category": "safety",
+      "subtype": "cut_resistant_glove",
+      "quantity": 1,
+      "capabilities": [
+        "cap.hand_protection"
+      ],
+      "officialName": "Cutting glove (hand protection)",
+      "manufacturer": "Unknown",
+      "model": "Unknown",
+      "serialNumber": "Not Applicable",
+      "kitchenLocation": "Unknown",
+      "care": {
+        "dishwasherFriendly": "unknown",
+        "cleaningNeeds": [
+          "clean_after_use",
+          "air_dry"
+        ]
+      }
+    }
+  ]
+}
