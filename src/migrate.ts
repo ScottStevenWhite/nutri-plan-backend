@@ -1,0 +1,252 @@
+import type {
+  AppState,
+  GroceryLineStatus,
+  GroceryState,
+  NutrientTarget,
+  PersonProfile,
+  Supplement,
+  SupplementCategory,
+  WeightEntry,
+} from './types'
+import { defaultPeople, emptyState, STATE_VERSION } from './defaults'
+import { generateBaselineTargets } from './targets'
+import { normalizeHousehold } from './household'
+
+type AnyObj = Record<string, any>
+
+function isObj(v: any): v is AnyObj {
+  return v != null && typeof v === 'object' && !Array.isArray(v)
+}
+
+function asStr(v: any): string | undefined {
+  if (typeof v !== 'string') return undefined
+  const s = v.trim()
+  return s ? s : undefined
+}
+
+function asNum(v: any): number | undefined {
+  const n = typeof v === 'number' ? v : Number(v)
+  return Number.isFinite(n) ? n : undefined
+}
+
+function normalizeSupplementCategory(v: any): SupplementCategory {
+  const s = String(v ?? '').trim().toLowerCase()
+  if (s === 'supplement') return 'supplement'
+  if (s === 'vitamin') return 'vitamin'
+  if (s === 'medication') return 'medication'
+  return 'other'
+}
+
+function normalizeWeightLog(v: any): WeightEntry[] {
+  if (!Array.isArray(v)) return []
+  const out: WeightEntry[] = []
+  for (const it of v) {
+    const dateISO = asStr(it?.dateISO)
+    const weightLb = asNum(it?.weightLb)
+    if (!dateISO || weightLb == null) continue
+    out.push({ dateISO, weightLb })
+  }
+  out.sort((a, b) => a.dateISO.localeCompare(b.dateISO))
+  return out
+}
+
+function normalizeSupplements(v: any): Supplement[] {
+  if (!Array.isArray(v)) return []
+  const out: Supplement[] = []
+  for (const it of v) {
+    const id = asStr(it?.id) ?? crypto.randomUUID()
+    const name = asStr(it?.name)
+    if (!name) continue
+
+    const dose = asNum(it?.dose)
+    const unit = asStr(it?.unit)
+    const schedule = asStr(it?.schedule)
+    const notes = asStr(it?.notes)
+
+    out.push({
+      id,
+      name,
+      category: normalizeSupplementCategory(it?.category),
+      dose,
+      unit,
+      schedule,
+      notes,
+    })
+  }
+  return out
+}
+
+function targetsRecordFromUnknown(v: any): Record<string, NutrientTarget> {
+  const out: Record<string, NutrientTarget> = {}
+
+  if (Array.isArray(v)) {
+    for (const t of v) {
+      const nutrientId = asNum(t?.nutrientId)
+      const daily = asNum(t?.daily)
+      if (nutrientId == null || daily == null) continue
+      out[String(nutrientId)] = {
+        nutrientId,
+        name: asStr(t?.name) ?? '',
+        unitName: asStr(t?.unitName) ?? '',
+        daily,
+        weeklyOverride: asNum(t?.weeklyOverride) ?? undefined,
+      }
+    }
+    return out
+  }
+
+  if (isObj(v)) {
+    for (const [k, t] of Object.entries(v)) {
+      const nutrientId = asNum(t?.nutrientId) ?? asNum(k)
+      const daily = asNum(t?.daily)
+      if (nutrientId == null || daily == null) continue
+      out[String(nutrientId)] = {
+        nutrientId,
+        name: asStr(t?.name) ?? '',
+        unitName: asStr(t?.unitName) ?? '',
+        daily,
+        weeklyOverride: asNum(t?.weeklyOverride) ?? undefined,
+      }
+    }
+  }
+
+  return out
+}
+
+function normalizePerson(v: any): PersonProfile | undefined {
+  const id = asStr(v?.id)
+  const name = asStr(v?.name)
+  if (!id || !name) return undefined
+
+  const pregnancy = isObj(v?.pregnancy)
+    ? {
+        enabled: Boolean(v.pregnancy.enabled),
+        trimester:
+          v.pregnancy.trimester === 1 || v.pregnancy.trimester === 2 || v.pregnancy.trimester === 3
+            ? v.pregnancy.trimester
+            : undefined,
+        dueDateISO: asStr(v.pregnancy.dueDateISO),
+        breastfeeding: v.pregnancy.breastfeeding == null ? undefined : Boolean(v.pregnancy.breastfeeding),
+      }
+    : undefined
+
+  const prePregnancy = isObj(v?.prePregnancy)
+    ? {
+        enabled: Boolean(v.prePregnancy.enabled),
+        startDateISO: asStr(v.prePregnancy.startDateISO),
+        notes: asStr(v.prePregnancy.notes),
+      }
+    : undefined
+
+  return {
+    id,
+    name,
+
+    sex: asStr(v?.sex),
+    dateOfBirthISO: asStr(v?.dateOfBirthISO),
+    heightIn: asNum(v?.heightIn),
+    currentWeightLb: asNum(v?.currentWeightLb),
+    targetWeightLb: asNum(v?.targetWeightLb),
+    activityLevel: asStr(v?.activityLevel),
+
+    dietPattern: asStr(v?.dietPattern),
+    dietNotes: asStr(v?.dietNotes),
+    allergies: Array.isArray(v?.allergies) ? v.allergies.map((x: any) => String(x)) : [],
+    supplements: normalizeSupplements(v?.supplements),
+    weightLog: normalizeWeightLog(v?.weightLog),
+    prePregnancy,
+    targetsGeneratedISO: asStr(v?.targetsGeneratedISO),
+
+    pregnancy,
+    notes: asStr(v?.notes),
+
+    nutrientTargets: targetsRecordFromUnknown(v?.nutrientTargets),
+  }
+}
+
+function normalizeGroceryLineStatus(v: any): GroceryLineStatus | undefined {
+  const s = String(v ?? '').trim().toLowerCase()
+  if (s === 'need' || s === 'have' || s === 'bought' || s === 'skip') return s as GroceryLineStatus
+  return undefined
+}
+
+function normalizeGroceryState(v: any): GroceryState {
+  const out: GroceryState = { lineStatusByKey: {} }
+
+  if (!isObj(v)) return out
+  if (!isObj(v.lineStatusByKey)) return out
+
+  const entries = Object.entries(v.lineStatusByKey)
+  for (const [k, rawStatus] of entries) {
+    const status = normalizeGroceryLineStatus(rawStatus)
+    if (!status) continue
+    out.lineStatusByKey[String(k)] = status
+  }
+
+  return out
+}
+
+export function migrateState(raw: any): { state: AppState; changed: boolean } {
+  const base = emptyState()
+
+  if (!isObj(raw)) {
+    const seeded = defaultPeople(new Date())
+    return {
+      state: { ...base, people: seeded, selectedPersonId: seeded[0]?.id },
+      changed: true,
+    }
+  }
+
+  let changed = false
+
+  const s: AppState = {
+    ...base,
+    version: STATE_VERSION,
+    apiKey: asStr(raw.apiKey) ?? base.apiKey,
+    selectedPersonId: asStr(raw.selectedPersonId),
+    people: [],
+    recipes: Array.isArray(raw.recipes) ? raw.recipes : base.recipes,
+    plan: isObj(raw.plan) ? (raw.plan as any) : base.plan,
+    foodCache: isObj(raw.foodCache) ? (raw.foodCache as any) : base.foodCache,
+
+    household: normalizeHousehold(raw.household),
+    grocery: normalizeGroceryState(raw.grocery),
+  }
+
+  if (!raw.household) changed = true
+  if (!raw.grocery) changed = true
+
+  const peopleRaw = Array.isArray(raw.people) ? raw.people : []
+  const peopleNorm = peopleRaw.map(normalizePerson).filter(Boolean) as PersonProfile[]
+  s.people = peopleNorm
+
+  if (s.people.length === 0) {
+    const seeded = defaultPeople(new Date())
+    s.people = seeded
+    s.selectedPersonId = seeded[0]?.id
+    changed = true
+  }
+
+  if (!s.selectedPersonId || !s.people.some(p => p.id === s.selectedPersonId)) {
+    s.selectedPersonId = s.people[0]?.id
+    changed = true
+  }
+
+  if (typeof raw.version !== 'number' || raw.version !== STATE_VERSION) changed = true
+
+  const now = new Date()
+  s.people = s.people.map(p => {
+    if (p.nutrientTargets && Object.keys(p.nutrientTargets).length > 0) return p
+    try {
+      const gen = generateBaselineTargets(p, { now, useGoalWeight: true })
+      const rec: Record<string, NutrientTarget> = {}
+      for (const t of gen.targets) rec[String(t.nutrientId)] = t
+      changed = true
+      return { ...p, nutrientTargets: rec, targetsGeneratedISO: now.toISOString() }
+    } catch {
+      return p
+    }
+  })
+
+  return { state: s, changed }
+}
