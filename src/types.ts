@@ -217,7 +217,7 @@ export type AppState = {
 
 // src/types.ts
 
-export type DishwasherSafe = 'yes' | 'no' | 'unknown' | 'not_applicable'
+export type DishwasherSafe = 'yes' | 'no' | 'mixed' | 'unknown' | 'not_applicable'
 
 export type EquipmentCare = {
   dishwasherSafe: DishwasherSafe

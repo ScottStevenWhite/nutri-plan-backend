@@ -1,4 +1,4 @@
-import { StateStore } from './store'
+import { StateStore } from './store.js'
 
 export type FdcKeySource = 'env' | 'db' | 'none'
 

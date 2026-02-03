@@ -1,4 +1,4 @@
-import type { AppState, GroceryLineStatus, Household, PantryItem, Quantity, SourcingRule, Vendor, VendorProduct } from '../types'
+import type { AppState, GroceryLineStatus, Household, PantryItem, Quantity, SourcingRule, Vendor, VendorProduct } from '../types.js'
 
 type IngredientNeed = {
   fdcId: number

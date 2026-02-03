@@ -1,4 +1,4 @@
-import type { FoodDetailsLite, NutrientAmount } from './types'
+import type { FoodDetailsLite, NutrientAmount } from './types.js'
 
 type AnyJson = any
 

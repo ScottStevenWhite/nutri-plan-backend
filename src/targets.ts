@@ -1,4 +1,4 @@
-import type { ActivityLevel, NutrientTarget, PersonProfile, WeightEntry } from './types'
+import type { ActivityLevel, NutrientTarget, PersonProfile, WeightEntry } from './types.js'
 
 /**
  * Canonical nutrient IDs we use for targets + dashboard.
@@ -191,11 +191,12 @@ export function generateBaselineTargets(person: PersonProfile, args?: TargetGene
   const heightIn = typeof person.heightIn === 'number' ? person.heightIn : undefined
   const dobISO = person.dateOfBirthISO
 
-  const weightLb =
-    (useGoalWeight ? person.targetWeightLb : undefined) ??
-    person.targetWeightLb ??
-    person.currentWeightLb ??
-    person.weightLog?.slice(-1)[0]?.weightLb
+  const lastLogged = person.weightLog?.slice(-1)[0]?.weightLb
+
+  const weightLb = useGoalWeight
+    ? (person.targetWeightLb ?? person.currentWeightLb ?? lastLogged)
+    : (person.currentWeightLb ?? person.targetWeightLb ?? lastLogged)
+
 
   if (!sex) throw new Error(`Missing/invalid sex for ${person.name}. Expected "male" or "female".`)
   if (!heightIn || !Number.isFinite(heightIn)) throw new Error(`Missing/invalid heightIn for ${person.name}.`)

@@ -7,11 +7,12 @@ import type {
   Supplement,
   SupplementCategory,
   WeightEntry,
-} from './types'
-import { defaultPeople, emptyState, STATE_VERSION } from './defaults'
-import { generateBaselineTargets } from './targets'
-import { normalizeHousehold } from './household'
-import { defaultEquipmentCatalog, upgradeEquipment } from './equipmentSeed'
+} from './types.js'
+import { defaultPeople, emptyState, STATE_VERSION } from './defaults.js'
+import { generateBaselineTargets } from './targets.js'
+import { normalizeHousehold } from './household.js'
+import { defaultEquipmentCatalog, upgradeEquipment } from './equipmentSeed.js'
+import { randomUUID } from 'node:crypto'
 
 type AnyObj = Record<string, any>
 

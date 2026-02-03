@@ -34,7 +34,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Installed",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_exterior",
           "clean_spills",
@@ -59,7 +59,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Installed",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "scrape_after_use",
           "degrease_periodically"
@@ -83,7 +83,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Installed",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "scrape_after_use",
           "degrease_periodically"
@@ -111,7 +111,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Installed",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_spills",
           "deep_clean_periodically"
@@ -141,7 +141,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Installed",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_spills",
           "deep_clean_periodically"
@@ -167,7 +167,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_interior",
           "wipe_exterior",
@@ -194,7 +194,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "yes",
+        "dishwasherSafe": "yes",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -216,7 +216,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "no",
+        "dishwasherSafe": "no",
         "cleaningNeeds": [
           "hand_wash",
           "dry_immediately",
@@ -241,7 +241,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "no",
+        "dishwasherSafe": "no",
         "cleaningNeeds": [
           "hand_wash",
           "dry_immediately",
@@ -266,7 +266,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "no",
+        "dishwasherSafe": "no",
         "cleaningNeeds": [
           "hand_wash",
           "dry_immediately",
@@ -290,7 +290,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "no",
+        "dishwasherSafe": "no",
         "cleaningNeeds": [
           "hand_wash",
           "dry_immediately",
@@ -318,7 +318,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_exterior",
           "clean_after_use"
@@ -341,7 +341,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -364,7 +364,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -396,7 +396,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_exterior",
           "clean_after_use"
@@ -419,7 +419,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -442,7 +442,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -467,7 +467,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -490,7 +490,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -513,7 +513,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -536,7 +536,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -559,7 +559,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -582,7 +582,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -605,7 +605,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -628,7 +628,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -651,7 +651,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "rinse_after_use",
           "air_dry"
@@ -674,7 +674,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -696,7 +696,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "dry_before_storage"
@@ -720,7 +720,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_exterior",
           "clean_after_use"
@@ -743,7 +743,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -766,7 +766,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -789,7 +789,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -810,7 +810,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "empty_crumb_tray_if_present",
           "wipe_exterior"
@@ -835,7 +835,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "descale_periodically",
           "wipe_exterior"
@@ -867,7 +867,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_exterior",
           "clean_after_use",
@@ -899,7 +899,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_exterior",
           "clean_after_use",
@@ -923,7 +923,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "rinse_immediately",
           "hand_wash",
@@ -949,7 +949,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_exterior",
           "clean_after_use"
@@ -971,7 +971,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "dry_before_storage"
@@ -994,7 +994,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "dry_before_storage"
@@ -1032,7 +1032,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "dry_before_storage"
@@ -1068,7 +1068,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "dry_before_storage"
@@ -1093,7 +1093,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Installed",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_interior",
           "wipe_exterior",
@@ -1120,7 +1120,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Installed",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_interior",
           "wipe_exterior",
@@ -1159,7 +1159,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Installed",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_interior",
           "wipe_exterior",
@@ -1188,7 +1188,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "avoid_abrasives"
@@ -1215,7 +1215,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "avoid_abrasives"
@@ -1242,7 +1242,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "avoid_abrasives"
@@ -1269,7 +1269,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "avoid_abrasives"
@@ -1296,7 +1296,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "avoid_abrasives"
@@ -1323,7 +1323,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "avoid_abrasives"
@@ -1345,7 +1345,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "avoid_abrasives"
@@ -1370,7 +1370,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "avoid_abrasives"
@@ -1392,7 +1392,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "avoid_abrasives"
@@ -1417,7 +1417,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "avoid_abrasives"
@@ -1440,7 +1440,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "mixed",
+        "dishwasherSafe": "mixed",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1465,7 +1465,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "no",
+        "dishwasherSafe": "no",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1486,7 +1486,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1507,7 +1507,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1528,7 +1528,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1553,7 +1553,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "dry_before_storage"
@@ -1576,7 +1576,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "mixed",
+        "dishwasherSafe": "mixed",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1598,7 +1598,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "mixed",
+        "dishwasherSafe": "mixed",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1619,7 +1619,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "no",
+        "dishwasherSafe": "no",
         "cleaningNeeds": []
       }
     },
@@ -1638,7 +1638,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1659,7 +1659,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1681,7 +1681,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "mixed",
+        "dishwasherSafe": "mixed",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1705,7 +1705,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "mixed",
+        "dishwasherSafe": "mixed",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1730,7 +1730,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "avoid_abrasives"
@@ -1752,7 +1752,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1774,7 +1774,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_exterior",
           "clean_after_use"
@@ -1797,7 +1797,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "clean_crevices_if_needed"
@@ -1822,7 +1822,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1843,7 +1843,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1864,7 +1864,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1886,7 +1886,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1907,7 +1907,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "mixed",
+        "dishwasherSafe": "mixed",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1930,7 +1930,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "mixed",
+        "dishwasherSafe": "mixed",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1952,7 +1952,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "mixed",
+        "dishwasherSafe": "mixed",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1973,7 +1973,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "mixed",
+        "dishwasherSafe": "mixed",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -1994,7 +1994,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2016,7 +2016,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "no",
+        "dishwasherSafe": "no",
         "cleaningNeeds": [
           "hand_wash",
           "dry_immediately",
@@ -2039,7 +2039,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "descale_periodically",
           "wipe_exterior"
@@ -2062,7 +2062,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "dry_before_storage"
@@ -2084,7 +2084,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "mixed",
+        "dishwasherSafe": "mixed",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2106,7 +2106,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "mixed",
+        "dishwasherSafe": "mixed",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2133,7 +2133,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "yes",
+        "dishwasherSafe": "yes",
         "cleaningNeeds": [
           "clean_after_use",
           "dry_before_storage"
@@ -2155,7 +2155,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2176,7 +2176,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2198,7 +2198,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "dry_before_storage"
@@ -2221,7 +2221,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2242,7 +2242,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "no",
+        "dishwasherSafe": "no",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2264,7 +2264,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "mixed",
+        "dishwasherSafe": "mixed",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2286,7 +2286,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "dry_before_storage"
@@ -2309,7 +2309,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "dry_before_storage"
@@ -2332,7 +2332,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wash_pitcher",
           "replace_filter_periodically"
@@ -2354,7 +2354,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Installed",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_clean"
         ]
@@ -2375,7 +2375,7 @@
       "serialNumber": "Unknown",
       "kitchenLocation": "Installed",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "clean_filter_periodically",
           "wipe_exterior",
@@ -2398,7 +2398,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Installed",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": [
           "wipe_clean"
         ]
@@ -2419,7 +2419,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "rinse_after_use",
           "air_dry"
@@ -2441,7 +2441,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "rinse_after_use",
           "air_dry"
@@ -2463,7 +2463,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "rinse_after_use",
           "air_dry"
@@ -2485,7 +2485,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "rinse_after_use",
           "air_dry"
@@ -2507,7 +2507,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "rinse_after_use",
           "air_dry"
@@ -2529,7 +2529,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "not_applicable",
+        "dishwasherSafe": "not_applicable",
         "cleaningNeeds": []
       }
     },
@@ -2548,7 +2548,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "hand_wash",
           "dry_immediately",
@@ -2573,7 +2573,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2594,7 +2594,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2615,7 +2615,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2636,7 +2636,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "wipe_if_needed"
         ]
@@ -2657,7 +2657,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "wipe_if_needed"
         ]
@@ -2678,7 +2678,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "mixed",
+        "dishwasherSafe": "mixed",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2699,7 +2699,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2722,7 +2722,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2746,7 +2746,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2768,7 +2768,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2789,7 +2789,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "no",
+        "dishwasherSafe": "no",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2810,7 +2810,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "hand_wash",
           "dry_immediately",
@@ -2833,7 +2833,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "hand_wash",
           "dry_immediately",
@@ -2856,7 +2856,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2877,7 +2877,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2898,7 +2898,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2919,7 +2919,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2940,7 +2940,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "wipe_exterior",
           "avoid_water_submersion"
@@ -2963,7 +2963,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -2984,7 +2984,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use"
         ]
@@ -3005,7 +3005,7 @@
       "serialNumber": "Not Applicable",
       "kitchenLocation": "Unknown",
       "care": {
-        "dishwasherFriendly": "unknown",
+        "dishwasherSafe": "unknown",
         "cleaningNeeds": [
           "clean_after_use",
           "air_dry"

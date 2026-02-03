@@ -4,7 +4,7 @@ import type {
   EquipmentCare,
   KitchenEquipmentCatalog,
   KitchenEquipmentItem,
-} from './types'
+} from './types.js'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 

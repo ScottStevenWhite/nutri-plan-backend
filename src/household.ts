@@ -10,8 +10,8 @@ import type {
     VendorAvailability,
     VendorProduct,
     VendorType,
-} from './types'
-import { defaultEquipmentCatalog } from './equipmentSeed'
+} from './types.js'
+import { defaultEquipmentCatalog } from './equipmentSeed.js'
 
 
 type AnyObj = Record<string, any>
@@ -327,7 +327,6 @@ export function normalizeHousehold(raw: any): Household {
     const shoppingPreferences = normalizeShoppingPreferences(raw.shoppingPreferences, normalizedVendors)
 
     const equipment = isObj(raw?.equipment) ? (raw.equipment as any) : defaultEquipmentCatalog()
-
 
     return {
         equipment,

@@ -1,4 +1,5 @@
 import { createSchema } from 'graphql-yoga'
+import { GraphQLScalarType, Kind } from 'graphql'
 import type { PrismaClient } from '@prisma/client'
 import type {
   AppState,
@@ -17,20 +18,50 @@ import type {
   VendorProduct,
   WeightEntry,
   WeekPlan,
-} from './types'
-import { StateStore } from './store'
-import { fdcGetFoodDetails, fdcSearchFoods } from './fdc'
-import { normalizeFoodDetails } from './normalize'
-import { resolveFdcApiKey } from './fdcKey'
-import { computeNutritionWatchouts, generateBaselineTargets } from './targets'
-import { defaultHousehold, normalizeHousehold, normalizeQuantity, normalizeVendorAvailability, normalizeVendorType, normalizeShoppingPreferences } from './household'
-import { buildGroceryList } from './planner/grocery'
+} from './types.js'
+import { StateStore } from './store.js'
+import { fdcGetFoodDetails, fdcSearchFoods } from './fdc.js'
+import { normalizeFoodDetails } from './normalize.js'
+import { resolveFdcApiKey } from './fdcKey.js'
+import { computeNutritionWatchouts, generateBaselineTargets } from './targets.js'
+import { defaultHousehold, normalizeHousehold, normalizeQuantity, normalizeVendorAvailability, normalizeVendorType, normalizeShoppingPreferences } from './household.js'
+import { buildGroceryList } from './planner/grocery.js'
+import { normalizeRecipeInput, normalizeWeekPlanInput } from './inputNormalize.js'
+import { randomUUID } from 'node:crypto'
 
 export type Context = {
   prisma: PrismaClient
   store: StateStore
   envFdcApiKey?: string
 }
+
+const JSONObjectScalar = new GraphQLScalarType({
+  name: 'JSONObject',
+  description: 'Arbitrary JSON object',
+  serialize(value) {
+    return value
+  },
+  parseValue(value) {
+    return value
+  },
+  parseLiteral(ast) {
+    // We don’t currently accept JSONObject inputs in this schema.
+    // This is enough to keep the server happy and serialize outputs.
+    switch (ast.kind) {
+      case Kind.STRING:
+        try {
+          return JSON.parse(ast.value)
+        } catch {
+          return null
+        }
+      case Kind.NULL:
+        return null
+      default:
+        return null
+    }
+  },
+})
+
 
 const typeDefs = /* GraphQL */ `
   scalar JSONObject
@@ -386,11 +417,6 @@ const typeDefs = /* GraphQL */ `
     shoppingPreferences: ShoppingPreferences!
   }
 
-  type KitchenEquipmentItem {
-    categoryPath: [String]!
-    capabilities: [String]!
-  }
-
   enum GroceryLineStatus {
     need
     have
@@ -657,6 +683,7 @@ function normalizeGroceryLineStatus(v: any): GroceryLineStatus {
 export const schema = createSchema({
   typeDefs,
   resolvers: {
+    JSONObject: JSONObjectScalar,
     AppState: {
       foodCache: (s: AppState) => Object.values(s.foodCache ?? {}),
       household: (s: AppState) => requireHousehold(s),
@@ -691,8 +718,9 @@ export const schema = createSchema({
 
     Query: {
       appState: async (_: any, __: any, ctx: Context): Promise<AppState> => {
-        return ctx.store.getState()
+        return ctx.store.getState({ includeFoodCache: true })
       },
+
 
       household: async (_: any, __: any, ctx: Context): Promise<Household> => {
         const s = await ctx.store.getState()
@@ -957,13 +985,19 @@ export const schema = createSchema({
       },
 
       upsertRecipe: async (_: any, args: any, ctx: Context): Promise<Recipe> => {
-        const recipe = args.recipe as Recipe
+        const recipe = normalizeRecipeInput(args.recipe)
+
+        if (!recipe.name.trim()) throw new Error('Recipe.name is required.')
+        if (recipe.ingredients.length === 0) throw new Error('Recipe must have at least 1 ingredient.')
+
         const s = await ctx.store.getState()
         const exists = s.recipes.some(r => r.id === recipe.id)
         s.recipes = exists ? s.recipes.map(r => (r.id === recipe.id ? recipe : r)) : [...s.recipes, recipe]
+
         await ctx.store.setState(s)
         return recipe
       },
+
 
       deleteRecipe: async (_: any, args: any, ctx: Context): Promise<boolean> => {
         const id = String(args.recipeId)
@@ -981,20 +1015,21 @@ export const schema = createSchema({
       },
 
       setPlan: async (_: any, args: any, ctx: Context): Promise<WeekPlan> => {
-        const plan = args.plan as WeekPlan
+        const plan = normalizeWeekPlanInput(args.plan)
+
         const s = await ctx.store.getState()
         s.plan = plan
         await ctx.store.setState(s)
         return plan
       },
 
+
       cacheFood: async (_: any, args: any, ctx: Context): Promise<FoodDetailsLite> => {
         const food = args.food as FoodDetailsLite
-        const s = await ctx.store.getState()
-        s.foodCache = { ...s.foodCache, [String(food.fdcId)]: food }
-        await ctx.store.setState(s)
+        await ctx.store.upsertFoodCache(food)
         return food
       },
+
 
       cacheFoodByFdcId: async (_: any, args: any, ctx: Context): Promise<FoodDetailsLite> => {
         const { apiKey } = await getFdcKey(ctx)
@@ -1003,12 +1038,10 @@ export const schema = createSchema({
         const raw = await fdcGetFoodDetails({ apiKey, fdcId })
         const normalized = normalizeFoodDetails(raw)
 
-        const s = await ctx.store.getState()
-        s.foodCache = { ...s.foodCache, [String(normalized.fdcId)]: normalized }
-        await ctx.store.setState(s)
-
+        await ctx.store.upsertFoodCache(normalized)
         return normalized
       },
+
 
       // #region Household CRUD
 
@@ -1247,8 +1280,7 @@ export const schema = createSchema({
         const next = { ...(s.grocery.lineStatusByKey ?? {}) }
 
         // Default is "need"; don't store that to reduce noise.
-        if (status === 'need') delete next[key]
-        else next[key] = status
+        next[key] = status
 
         s.grocery.lineStatusByKey = next
         await ctx.store.setState(s)

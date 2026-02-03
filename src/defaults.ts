@@ -1,6 +1,7 @@
-import type { AppState, DayPlan, PersonProfile, WeekPlan } from './types'
-import { generateBaselineTargets } from './targets'
-import { defaultHousehold } from './household'
+import type { AppState, DayPlan, PersonProfile, WeekPlan } from './types.js'
+import { generateBaselineTargets } from './targets.js'
+import { defaultHousehold } from './household.js'
+import { randomUUID } from 'node:crypto'
 
 export const STATE_VERSION = 3
 

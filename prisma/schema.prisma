@@ -19,3 +19,16 @@ model Setting {
   key   String @id
   value String
 }
+
+model FoodCache {
+  fdcId     Int      @id
+  json      String
+  updatedAt DateTime @updatedAt
+}
+
+model EquipmentCatalog {
+  id        Int      @id
+  json      String
+  updatedAt DateTime @updatedAt
+}
+
