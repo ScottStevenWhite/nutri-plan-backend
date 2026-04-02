@@ -4,6 +4,7 @@ import type { PrismaClient } from '@prisma/client'
 import type {
   AppState,
   FoodDetailsLite,
+  Goal,
   GroceryLineStatus,
   Household,
   NutrientTarget,
@@ -24,10 +25,17 @@ import { fdcGetFoodDetails, fdcSearchFoods } from './fdc.js'
 import { normalizeFoodDetails } from './normalize.js'
 import { resolveFdcApiKey } from './fdcKey.js'
 import { computeNutritionWatchouts, generateBaselineTargets } from './targets.js'
-import { defaultHousehold, normalizeHousehold, normalizeQuantity, normalizeVendorAvailability, normalizeVendorType, normalizeShoppingPreferences } from './household.js'
+import {
+  defaultHousehold,
+  normalizeHousehold,
+  normalizeQuantity,
+  normalizeVendorAvailability,
+  normalizeVendorType,
+  normalizeShoppingPreferences,
+} from './household.js'
 import { buildGroceryList } from './planner/grocery.js'
 import { normalizeRecipeInput, normalizeWeekPlanInput } from './inputNormalize.js'
-import { randomUUID } from 'node:crypto'
+import { generateDefaultGoals, normalizeGoalsAny, upsertGoalsBySignature, macroGoalsFromBaselineTargets } from './goals.js'
 
 export type Context = {
   prisma: PrismaClient
@@ -62,7 +70,6 @@ const JSONObjectScalar = new GraphQLScalarType({
   },
 })
 
-
 const typeDefs = /* GraphQL */ `
   scalar JSONObject
 
@@ -84,20 +91,228 @@ const typeDefs = /* GraphQL */ `
     lastFetchedISO: String!
   }
 
+  # ----------------------------
+  # Recipe (robust model)
+  # ----------------------------
+
+  type IngredientPrep {
+    method: String
+    heatLevel: String
+    minutes: Int
+    yieldFactor: Float
+    retentionProfileId: String
+    notes: String
+  }
+
+  input IngredientPrepInput {
+    method: String
+    heatLevel: String
+    minutes: Int
+    yieldFactor: Float
+    retentionProfileId: String
+    notes: String
+  }
+
   type Ingredient {
     id: ID!
     fdcId: Int!
     description: String!
     grams: Float!
+
+    groupId: ID
+    canonicalId: String
+
+    optional: Boolean
+    notes: String
+    prep: IngredientPrep
+  }
+
+  input IngredientInput {
+    id: ID!
+    fdcId: Int!
+    description: String!
+    grams: Float!
+
+    groupId: ID
+    canonicalId: String
+
+    optional: Boolean
+    notes: String
+    prep: IngredientPrepInput
+  }
+
+  type RecipeIngredientGroup {
+    id: ID!
+    name: String!
+    sortOrder: Int!
+    notes: String
+  }
+
+  input RecipeIngredientGroupInput {
+    id: ID
+    name: String!
+    sortOrder: Int
+    notes: String
+  }
+
+  type RecipeStep {
+    id: ID!
+    sortOrder: Int!
+    text: String!
+    minutes: Int
+    requiresCapabilities: [String!]!
+    ingredientIds: [ID!]!
+    tags: [String!]!
+    notes: String
+  }
+
+  input RecipeStepInput {
+    id: ID
+    sortOrder: Int
+    text: String!
+    minutes: Int
+    requiresCapabilities: [String!]
+    ingredientIds: [ID!]
+    tags: [String!]
+    notes: String
+  }
+
+  type RecipeTimeEstimate {
+    prepMinutes: Int
+    cookMinutes: Int
+    totalMinutes: Int
+    activeMinutes: Int
+    passiveMinutes: Int
+    notes: String
+  }
+
+  input RecipeTimeEstimateInput {
+    prepMinutes: Int
+    cookMinutes: Int
+    totalMinutes: Int
+    activeMinutes: Int
+    passiveMinutes: Int
+    notes: String
+  }
+
+  type RecipeSource {
+    url: String
+    title: String
+    author: String
+    siteName: String
+    importedAtISO: String
+    notes: String
+  }
+
+  input RecipeSourceInput {
+    url: String
+    title: String
+    author: String
+    siteName: String
+    importedAtISO: String
+    notes: String
+  }
+
+  type RecipeExperience {
+    cuisines: [String!]!
+    flavors: [String!]!
+    textures: [String!]!
+    temperature: String
+    tags: [String!]!
+    notes: String
+  }
+
+  input RecipeExperienceInput {
+    cuisines: [String!]
+    flavors: [String!]
+    textures: [String!]
+    temperature: String
+    tags: [String!]
+    notes: String
+  }
+
+  type RecipeYield {
+    servings: Float!
+    servingName: String
+    totalQuantity: Quantity
+    isEstimated: Boolean!
+    notes: String
+  }
+
+  input RecipeYieldInput {
+    servings: Float
+    servingName: String
+    totalQuantity: QuantityInput
+    isEstimated: Boolean
+    notes: String
   }
 
   type Recipe {
     id: ID!
     name: String!
+    description: String
+
+    # meal-slot tags (canonical)
     tags: [String!]!
+
+    # freeform metadata tags
+    labels: [String!]!
+
+    active: Boolean!
+    createdISO: String
+    updatedISO: String
+
+    variantOfId: ID
+    variantLabel: String
+
+    requiredCapabilities: [String!]!
+    time: RecipeTimeEstimate
+    yield: RecipeYield!
+
+    ingredientGroups: [RecipeIngredientGroup!]!
     ingredients: [Ingredient!]!
+    steps: [RecipeStep!]!
+
+    experience: RecipeExperience
+    nutritionTags: [String!]!
+
     notes: String
+    source: RecipeSource
   }
+
+  input RecipeInput {
+    id: ID!
+    name: String!
+    description: String
+
+    tags: [String!]!
+    labels: [String!]
+
+    active: Boolean
+    createdISO: String
+    updatedISO: String
+
+    variantOfId: ID
+    variantLabel: String
+
+    requiredCapabilities: [String!]
+    time: RecipeTimeEstimateInput
+    yield: RecipeYieldInput
+
+    ingredientGroups: [RecipeIngredientGroupInput!]
+    ingredients: [IngredientInput!]!
+    steps: [RecipeStepInput!]
+
+    experience: RecipeExperienceInput
+    nutritionTags: [String!]
+
+    notes: String
+    source: RecipeSourceInput
+  }
+
+  # ----------------------------
+  # Plan
+  # ----------------------------
 
   type DayPlan {
     breakfastRecipeId: ID
@@ -112,6 +327,10 @@ const typeDefs = /* GraphQL */ `
     startDateISO: String!
     days: [DayPlan!]!
   }
+
+  # ----------------------------
+  # Legacy Targets (keep)
+  # ----------------------------
 
   type NutrientTarget {
     nutrientId: Int!
@@ -128,6 +347,89 @@ const typeDefs = /* GraphQL */ `
     daily: Float!
     weeklyOverride: Float
   }
+
+  # ----------------------------
+  # Goals (planner contract)
+  # ----------------------------
+
+  enum GoalType {
+    nutrient
+    foodGroup
+    supplement
+    other
+  }
+
+  enum GoalPeriod {
+    daily
+    weekly
+  }
+
+  enum GoalEnforcement {
+    daily_strict
+    weekly_total
+    weekly_average
+    hybrid
+  }
+
+  type Goal {
+    id: ID!
+    type: GoalType!
+    key: String!
+
+    name: String!
+    unit: String!
+
+    period: GoalPeriod!
+    enforcement: GoalEnforcement!
+
+    min: Float
+    target: Float
+    max: Float
+    dailyFloor: Float
+
+    hardMin: Boolean!
+    hardMax: Boolean!
+
+    weight: Float!
+    tolerancePct: Float
+
+    enabled: Boolean!
+
+    source: String
+    notes: String
+  }
+
+  input GoalInput {
+    id: ID
+    type: GoalType!
+    key: String!
+
+    name: String!
+    unit: String!
+
+    period: GoalPeriod!
+    enforcement: GoalEnforcement!
+
+    min: Float
+    target: Float
+    max: Float
+    dailyFloor: Float
+
+    hardMin: Boolean
+    hardMax: Boolean
+
+    weight: Float
+    tolerancePct: Float
+
+    enabled: Boolean
+
+    source: String
+    notes: String
+  }
+
+  # ----------------------------
+  # Person
+  # ----------------------------
 
   type PregnancyMode {
     enabled: Boolean!
@@ -185,7 +487,7 @@ const typeDefs = /* GraphQL */ `
     notes: String
   }
 
-   type EquipmentCare {
+  type EquipmentCare {
     dishwasherSafe: String!
     cleaningNeeds: [String!]!
     cleaningNotes: String
@@ -255,6 +557,8 @@ const typeDefs = /* GraphQL */ `
     notes: String
 
     nutrientTargets: [NutrientTarget!]!
+    goals: [Goal!]!
+    goalsGeneratedISO: String
 
     watchouts: [String!]!
   }
@@ -282,6 +586,8 @@ const typeDefs = /* GraphQL */ `
     notes: String
 
     nutrientTargets: [NutrientTargetInput!]
+    goals: [GoalInput!]
+    goalsGeneratedISO: String
   }
 
   # ----------------------------
@@ -498,21 +804,6 @@ const typeDefs = /* GraphQL */ `
     lastFetchedISO: String!
   }
 
-  input IngredientInput {
-    id: ID!
-    fdcId: Int!
-    description: String!
-    grams: Float!
-  }
-
-  input RecipeInput {
-    id: ID!
-    name: String!
-    tags: [String!]!
-    ingredients: [IngredientInput!]!
-    notes: String
-  }
-
   input DayPlanInput {
     breakfastRecipeId: ID
     lunchRecipeId: ID
@@ -531,6 +822,13 @@ const typeDefs = /* GraphQL */ `
     person: PersonProfile!
     generated: [NutrientTarget!]!
     watchouts: [String!]!
+    notes: [String!]!
+    debug: JSONObject
+  }
+
+  type GoalGenerationResult {
+    person: PersonProfile!
+    generated: [Goal!]!
     notes: [String!]!
     debug: JSONObject
   }
@@ -567,6 +865,7 @@ const typeDefs = /* GraphQL */ `
     deleteSupplement(personId: ID!, supplementId: ID!): PersonProfile!
 
     generateTargets(personId: ID!, overwrite: Boolean = true, includeMicronutrients: Boolean = false): TargetGenerationResult!
+    generateGoals(personId: ID!, overwrite: Boolean = true): GoalGenerationResult!
 
     upsertRecipe(recipe: RecipeInput!): Recipe!
     deleteRecipe(recipeId: ID!): Boolean!
@@ -604,7 +903,6 @@ type SourcingRuleOptionNormalized = {
   priority?: number
   gramsPerPackage?: number
 }
-
 
 async function getFdcKey(ctx: Context) {
   return resolveFdcApiKey(ctx.envFdcApiKey, ctx.store)
@@ -708,8 +1006,21 @@ export const schema = createSchema({
       tags: (p: VendorProduct) => p.tags ?? [],
     },
 
+    Recipe: {
+      tags: (r: Recipe) => r.tags ?? [],
+      labels: (r: Recipe) => r.labels ?? [],
+      requiredCapabilities: (r: Recipe) => r.requiredCapabilities ?? [],
+      ingredientGroups: (r: Recipe) => r.ingredientGroups ?? [],
+      ingredients: (r: Recipe) => r.ingredients ?? [],
+      steps: (r: Recipe) => r.steps ?? [],
+      nutritionTags: (r: Recipe) => r.nutritionTags ?? [],
+      yield: (r: Recipe) =>
+        r.yield ?? { servings: 2, servingName: 'serving', isEstimated: true, totalQuantity: undefined, notes: undefined },
+    },
+
     PersonProfile: {
       nutrientTargets: (p: PersonProfile) => Object.values(p.nutrientTargets ?? {}),
+      goals: (p: PersonProfile) => normalizeGoalsAny(p.goals ?? []),
       allergies: (p: PersonProfile) => p.allergies ?? [],
       supplements: (p: PersonProfile) => p.supplements ?? [],
       weightLog: (p: PersonProfile) => p.weightLog ?? [],
@@ -720,7 +1031,6 @@ export const schema = createSchema({
       appState: async (_: any, __: any, ctx: Context): Promise<AppState> => {
         return ctx.store.getState({ includeFoodCache: true })
       },
-
 
       household: async (_: any, __: any, ctx: Context): Promise<Household> => {
         const s = await ctx.store.getState()
@@ -803,6 +1113,7 @@ export const schema = createSchema({
             supplements: [],
             weightLog: [],
             nutrientTargets: {},
+            goals: [],
           } as any)
 
         const next: PersonProfile = { ...base, id, name }
@@ -826,10 +1137,10 @@ export const schema = createSchema({
             input.prePregnancy == null
               ? undefined
               : {
-                enabled: Boolean(input.prePregnancy.enabled),
-                startDateISO: input.prePregnancy.startDateISO == null ? undefined : String(input.prePregnancy.startDateISO),
-                notes: input.prePregnancy.notes == null ? undefined : String(input.prePregnancy.notes),
-              }
+                  enabled: Boolean(input.prePregnancy.enabled),
+                  startDateISO: input.prePregnancy.startDateISO == null ? undefined : String(input.prePregnancy.startDateISO),
+                  notes: input.prePregnancy.notes == null ? undefined : String(input.prePregnancy.notes),
+                }
         }
 
         if (hasOwn(input, 'pregnancy')) {
@@ -837,11 +1148,11 @@ export const schema = createSchema({
             input.pregnancy == null
               ? undefined
               : {
-                enabled: Boolean(input.pregnancy.enabled),
-                trimester: input.pregnancy.trimester ?? undefined,
-                dueDateISO: input.pregnancy.dueDateISO ?? undefined,
-                breastfeeding: input.pregnancy.breastfeeding ?? undefined,
-              }
+                  enabled: Boolean(input.pregnancy.enabled),
+                  trimester: input.pregnancy.trimester ?? undefined,
+                  dueDateISO: input.pregnancy.dueDateISO ?? undefined,
+                  breastfeeding: input.pregnancy.breastfeeding ?? undefined,
+                }
         }
 
         if (hasOwn(input, 'notes')) next.notes = input.notes == null ? undefined : String(input.notes)
@@ -849,6 +1160,13 @@ export const schema = createSchema({
 
         if (hasOwn(input, 'nutrientTargets')) {
           next.nutrientTargets = targetsRecordFromList(input.nutrientTargets ?? [])
+        }
+
+        if (hasOwn(input, 'goals')) {
+          next.goals = normalizeGoalsAny(input.goals ?? [])
+        }
+        if (hasOwn(input, 'goalsGeneratedISO')) {
+          next.goalsGeneratedISO = input.goalsGeneratedISO == null ? undefined : String(input.goalsGeneratedISO)
         }
 
         const exists = Boolean(existing)
@@ -966,10 +1284,21 @@ export const schema = createSchema({
           if (overwrite || nextTargets[k] == null) nextTargets[k] = t
         }
 
+        // Sync macro goals to match new baseline targets without wiping other goals.
+        const macroGoals = macroGoalsFromBaselineTargets(Object.values(nextTargets), { days: 7, source: 'baseline' })
+        const mergedGoals = upsertGoalsBySignature({
+          existing: p.goals ?? [],
+          updates: macroGoals,
+          overwriteExisting: overwrite,
+        })
+
+        const nowISO = new Date().toISOString()
         const next: PersonProfile = {
           ...p,
           nutrientTargets: nextTargets,
-          targetsGeneratedISO: new Date().toISOString(),
+          targetsGeneratedISO: nowISO,
+          goals: mergedGoals,
+          goalsGeneratedISO: p.goalsGeneratedISO ?? nowISO,
         }
 
         s.people = s.people.map(x => (x.id === personId ? next : x))
@@ -984,11 +1313,46 @@ export const schema = createSchema({
         }
       },
 
+      generateGoals: async (_: any, args: any, ctx: Context) => {
+        const personId = String(args.personId)
+        const overwrite = args.overwrite !== false
+
+        const s = await ctx.store.getState()
+        const p = s.people.find(x => x.id === personId)
+        if (!p) throw new Error('Person not found.')
+
+        const baselineTargets = Object.values(p.nutrientTargets ?? {})
+        const gen = generateDefaultGoals(p, { now: new Date(), baselineTargets, days: 7 })
+
+        const nextGoals = overwrite
+          ? gen.goals
+          : upsertGoalsBySignature({ existing: p.goals ?? [], updates: gen.goals, overwriteExisting: false })
+
+        const next: PersonProfile = {
+          ...p,
+          goals: nextGoals,
+          goalsGeneratedISO: new Date().toISOString(),
+        }
+
+        s.people = s.people.map(x => (x.id === personId ? next : x))
+        await ctx.store.setState(s)
+
+        return {
+          person: next,
+          generated: gen.goals,
+          notes: gen.notes,
+          debug: gen.debug ?? null,
+        }
+      },
+
       upsertRecipe: async (_: any, args: any, ctx: Context): Promise<Recipe> => {
         const recipe = normalizeRecipeInput(args.recipe)
 
         if (!recipe.name.trim()) throw new Error('Recipe.name is required.')
         if (recipe.ingredients.length === 0) throw new Error('Recipe must have at least 1 ingredient.')
+        if (!recipe.yield || !Number.isFinite(recipe.yield.servings) || recipe.yield.servings <= 0) {
+          throw new Error('Recipe.yield.servings must be > 0.')
+        }
 
         const s = await ctx.store.getState()
         const exists = s.recipes.some(r => r.id === recipe.id)
@@ -997,7 +1361,6 @@ export const schema = createSchema({
         await ctx.store.setState(s)
         return recipe
       },
-
 
       deleteRecipe: async (_: any, args: any, ctx: Context): Promise<boolean> => {
         const id = String(args.recipeId)
@@ -1023,13 +1386,11 @@ export const schema = createSchema({
         return plan
       },
 
-
       cacheFood: async (_: any, args: any, ctx: Context): Promise<FoodDetailsLite> => {
         const food = args.food as FoodDetailsLite
         await ctx.store.upsertFoodCache(food)
         return food
       },
-
 
       cacheFoodByFdcId: async (_: any, args: any, ctx: Context): Promise<FoodDetailsLite> => {
         const { apiKey } = await getFdcKey(ctx)
@@ -1041,7 +1402,6 @@ export const schema = createSchema({
         await ctx.store.upsertFoodCache(normalized)
         return normalized
       },
-
 
       // #region Household CRUD
 
@@ -1190,7 +1550,6 @@ export const schema = createSchema({
           gramsPerPackage: o.gramsPerPackage == null ? undefined : Number(o.gramsPerPackage),
         }))
 
-
         // Validate product ids exist
         const productIds = new Set((h.vendorProducts ?? []).map(p => p.id))
         for (const o of options) {
@@ -1297,7 +1656,6 @@ export const schema = createSchema({
       resetAll: async (_: any, __: any, ctx: Context): Promise<AppState> => {
         return ctx.store.reset()
       },
-
     },
   },
 })

@@ -1,9 +1,11 @@
 import type {
   AppState,
+  Goal,
   GroceryLineStatus,
   GroceryState,
   NutrientTarget,
   PersonProfile,
+  Recipe,
   Supplement,
   SupplementCategory,
   WeightEntry,
@@ -12,7 +14,8 @@ import { defaultPeople, emptyState, STATE_VERSION } from './defaults.js'
 import { generateBaselineTargets } from './targets.js'
 import { normalizeHousehold } from './household.js'
 import { defaultEquipmentCatalog, upgradeEquipment } from './equipmentSeed.js'
-import { randomUUID } from 'node:crypto'
+import { normalizeRecipeInput, normalizeWeekPlanInput } from './inputNormalize.js'
+import { generateDefaultGoals, normalizeGoalsAny } from './goals.js'
 
 type AnyObj = Record<string, any>
 
@@ -122,23 +125,25 @@ function normalizePerson(v: any): PersonProfile | undefined {
 
   const pregnancy = isObj(v?.pregnancy)
     ? {
-      enabled: Boolean(v.pregnancy.enabled),
-      trimester:
-        v.pregnancy.trimester === 1 || v.pregnancy.trimester === 2 || v.pregnancy.trimester === 3
-          ? v.pregnancy.trimester
-          : undefined,
-      dueDateISO: asStr(v.pregnancy.dueDateISO),
-      breastfeeding: v.pregnancy.breastfeeding == null ? undefined : Boolean(v.pregnancy.breastfeeding),
-    }
+        enabled: Boolean(v.pregnancy.enabled),
+        trimester:
+          v.pregnancy.trimester === 1 || v.pregnancy.trimester === 2 || v.pregnancy.trimester === 3
+            ? v.pregnancy.trimester
+            : undefined,
+        dueDateISO: asStr(v.pregnancy.dueDateISO),
+        breastfeeding: v.pregnancy.breastfeeding == null ? undefined : Boolean(v.pregnancy.breastfeeding),
+      }
     : undefined
 
   const prePregnancy = isObj(v?.prePregnancy)
     ? {
-      enabled: Boolean(v.prePregnancy.enabled),
-      startDateISO: asStr(v.prePregnancy.startDateISO),
-      notes: asStr(v.prePregnancy.notes),
-    }
+        enabled: Boolean(v.prePregnancy.enabled),
+        startDateISO: asStr(v.prePregnancy.startDateISO),
+        notes: asStr(v.prePregnancy.notes),
+      }
     : undefined
+
+  const goals: Goal[] = normalizeGoalsAny(v?.goals)
 
   return {
     id,
@@ -163,6 +168,9 @@ function normalizePerson(v: any): PersonProfile | undefined {
     notes: asStr(v?.notes),
 
     nutrientTargets: targetsRecordFromUnknown(v?.nutrientTargets),
+
+    goals,
+    goalsGeneratedISO: asStr(v?.goalsGeneratedISO),
   }
 }
 
@@ -201,14 +209,21 @@ export function migrateState(raw: any): { state: AppState; changed: boolean } {
 
   let changed = false
 
+  // Recipes: normalize into robust model
+  const recipesRaw = Array.isArray(raw.recipes) ? raw.recipes : []
+  const recipes: Recipe[] = recipesRaw.map(normalizeRecipeInput)
+
+  // Plan: normalize (always 7 days)
+  const plan = normalizeWeekPlanInput(raw.plan)
+
   const s: AppState = {
     ...base,
     version: STATE_VERSION,
     apiKey: asStr(raw.apiKey) ?? base.apiKey,
     selectedPersonId: asStr(raw.selectedPersonId),
     people: [],
-    recipes: Array.isArray(raw.recipes) ? raw.recipes : base.recipes,
-    plan: isObj(raw.plan) ? (raw.plan as any) : base.plan,
+    recipes,
+    plan,
     foodCache: isObj(raw.foodCache) ? (raw.foodCache as any) : base.foodCache,
 
     household: normalizeHousehold(raw.household),
@@ -234,9 +249,10 @@ export function migrateState(raw: any): { state: AppState; changed: boolean } {
     changed = true
   }
 
-
   if (!raw.household) changed = true
   if (!raw.grocery) changed = true
+  if (!raw.plan) changed = true
+  if (!raw.recipes) changed = true
 
   const peopleRaw = Array.isArray(raw.people) ? raw.people : []
   const peopleNorm = peopleRaw.map(normalizePerson).filter(Boolean) as PersonProfile[]
@@ -257,6 +273,8 @@ export function migrateState(raw: any): { state: AppState; changed: boolean } {
   if (typeof raw.version !== 'number' || raw.version !== STATE_VERSION) changed = true
 
   const now = new Date()
+
+  // Ensure baseline nutrientTargets exist (legacy behavior)
   s.people = s.people.map(p => {
     if (p.nutrientTargets && Object.keys(p.nutrientTargets).length > 0) return p
     try {
@@ -266,6 +284,24 @@ export function migrateState(raw: any): { state: AppState; changed: boolean } {
       changed = true
       return { ...p, nutrientTargets: rec, targetsGeneratedISO: now.toISOString() }
     } catch {
+      return p
+    }
+  })
+
+  // Ensure goals exist (new planner contract)
+  s.people = s.people.map(p => {
+    if (Array.isArray(p.goals) && p.goals.length > 0) return p
+    try {
+      const baselineTargets = Object.values(p.nutrientTargets ?? {})
+      const gen = generateDefaultGoals(p, { now, baselineTargets, days: 7 })
+      changed = true
+      return { ...p, goals: gen.goals, goalsGeneratedISO: now.toISOString() }
+    } catch {
+      // If we can't generate (missing sex/height/dob, etc), keep empty but defined
+      if (!Array.isArray(p.goals)) {
+        changed = true
+        return { ...p, goals: [] }
+      }
       return p
     }
   })

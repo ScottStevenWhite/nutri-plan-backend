@@ -7,10 +7,8 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Store the whole frontend state as JSON text.
-// This keeps schema churn low while you iterate quickly.
 model AppState {
-  id        Int      @id
+  id        Int      @id @default(1)
   json      String
   updatedAt DateTime @updatedAt
 }
@@ -21,14 +19,17 @@ model Setting {
 }
 
 model FoodCache {
-  fdcId     Int      @id
-  json      String
-  updatedAt DateTime @updatedAt
+  fdcId Int    @id
+  json  String
 }
 
 model EquipmentCatalog {
-  id        Int      @id
+  id   Int    @id @default(1)
+  json String
+}
+
+model RecipeNutritionCache {
+  recipeId  String   @id
   json      String
   updatedAt DateTime @updatedAt
 }
-

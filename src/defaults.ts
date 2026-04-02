@@ -1,9 +1,10 @@
 import type { AppState, DayPlan, PersonProfile, WeekPlan } from './types.js'
 import { generateBaselineTargets } from './targets.js'
 import { defaultHousehold } from './household.js'
+import { generateDefaultGoals } from './goals.js'
 import { randomUUID } from 'node:crypto'
 
-export const STATE_VERSION = 3
+export const STATE_VERSION = 4
 
 export const SCOTT_ID = 'scott-white'
 export const ASHLEY_ID = 'ashley-white'
@@ -17,7 +18,7 @@ export function todayISO(): string {
 }
 
 export function uid(): string {
-  return crypto.randomUUID()
+  return randomUUID()
 }
 
 function emptyWeek(): WeekPlan {
@@ -74,6 +75,7 @@ export function defaultPeople(now = new Date()): PersonProfile[] {
     prePregnancy: { enabled: true, startDateISO: today, notes: 'Trying to conceive (support mode; no pregnancy calorie bump).' },
     pregnancy: { enabled: false },
     nutrientTargets: {},
+    goals: [],
     notes: '',
   }
 
@@ -98,6 +100,7 @@ export function defaultPeople(now = new Date()): PersonProfile[] {
     prePregnancy: { enabled: true, startDateISO: today, notes: 'Trying to conceive (support mode; no pregnancy calorie bump).' },
     pregnancy: { enabled: false, trimester: undefined },
     nutrientTargets: {},
+    goals: [],
     notes: '',
   }
 
@@ -109,6 +112,15 @@ export function defaultPeople(now = new Date()): PersonProfile[] {
 
   ashleyBase.nutrientTargets = targetsToRecord(ashleyGen.targets)
   ashleyBase.targetsGeneratedISO = now.toISOString()
+
+  // New: goals (planner contract)
+  const scottGoals = generateDefaultGoals(scottBase, { now, baselineTargets: scottGen.targets, days: 7 })
+  scottBase.goals = scottGoals.goals
+  scottBase.goalsGeneratedISO = now.toISOString()
+
+  const ashleyGoals = generateDefaultGoals(ashleyBase, { now, baselineTargets: ashleyGen.targets, days: 7 })
+  ashleyBase.goals = ashleyGoals.goals
+  ashleyBase.goalsGeneratedISO = now.toISOString()
 
   return [scottBase, ashleyBase]
 }
